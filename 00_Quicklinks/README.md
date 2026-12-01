@@ -93,4 +93,17 @@ Quicklinks are here to help you **easily navigate each week's materials** for th
 
 ---
 
+## [Week 8 - Fine-Tuning](../08_Fine_Tuning/)
+
+⚖️ Replace the closed model your use case has been running on with one you fine-tuned and own — LoRA on a real model with Unsloth on a GPU or PEFT on a CPU, read the one number that separates an adapter from an accidental full fine-tune, merge and export it into something a runtime serves — then measure what voice does to the latency budget and which levers actually move it
+
+**👨‍💻 [Weekly Technical Challenge](../08_Fine_Tuning/challenge)**
+
+| 🎓 Session | ⏺️ Recording | 🖼️ Slides |
+|:-----------|:-------------|:-------------|
+| [Session 15 - LoRA Fine-Tuning](../08_Fine_Tuning/sessions/S15_LoRA_Fine_Tuning.py) | Coming soon | Coming soon |
+| [Session 16 - Voice and the Latency Budget](../08_Fine_Tuning/sessions/S16_Voice_and_the_Latency_Budget.py) | Coming soon | Coming soon |
+
+---
+
 📖 Lost on a word? [`GLOSSARY.md`](../GLOSSARY.md) has every term the course has used so far, one sentence each, with the week it first comes up.

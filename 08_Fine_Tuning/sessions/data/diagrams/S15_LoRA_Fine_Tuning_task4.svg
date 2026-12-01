@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+<title id="title">The same four tickets, before and after one adapter</title>
+<desc id="desc">Three steps in order. First the base model, LFM2.5-350M, answers four held-out tickets, TKT-9000 to TKT-9003, and the replies are graded as the before column. Then tickets.jsonl, 40 training pairs, goes to the trainer, Unsloth on a GPU or PEFT on a CPU, which writes adapter_model.safetensors. Last, PEFT loads that adapter onto the same float32 base, and the same four tickets are answered and graded again as the after column. In one measured run, 0 of 4 replies had the right keys before and 4 of 4 passed every check after.</desc>
+<style>
+  .bg{fill:#FBFAF7}
+  .frame{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .node{fill:#FFFFFF;stroke:#CBD2DA;stroke-width:1.25}
+  .node-soft{fill:#F2F1EC;stroke:none}
+  .node-accent{fill:#EEF0FF;stroke:#4F46E5;stroke-width:1.75}
+  .node-good{fill:#EAF7EE;stroke:#2F9E44;stroke-width:1.5}
+  .node-warn{fill:#FFF1E8;stroke:#D9480F;stroke-width:1.5}
+  .zone{fill:#F4F5FF;stroke:#4F46E5;stroke-width:1.5;stroke-dasharray:6 4}
+  .zone-plain{fill:none;stroke:#AEB6C0;stroke-width:1.25;stroke-dasharray:4 4}
+  .zone-warn{fill:#FFF6F0;stroke:#D9480F;stroke-width:1.5;stroke-dasharray:6 4}
+  .bar{fill:#B9C0FF}
+  .bar-accent{fill:#4F46E5}
+  .bar-muted{fill:#D5D9DE}
+  .bar-good{fill:#2F9E44}
+  .bar-warn{fill:#D9480F}
+  .edge{fill:none;stroke:#7D8794;stroke-width:1.5}
+  .edge-accent{fill:none;stroke:#4F46E5;stroke-width:2}
+  .edge-good{fill:none;stroke:#2F9E44;stroke-width:2}
+  .edge-warn{fill:none;stroke:#D9480F;stroke-width:2}
+  .dashed{stroke-dasharray:5 4}
+  .rule{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .head{fill:#7D8794}
+  .head-accent{fill:#4F46E5}
+  .head-good{fill:#2F9E44}
+  .head-warn{fill:#D9480F}
+  text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;fill:#1F2328;font-size:13px}
+  .title{font-size:17px;font-weight:650}
+  .subtitle{font-size:13px;fill:#5B6470}
+  .label{font-size:13px;font-weight:600}
+  .small{font-size:11.5px;fill:#5B6470}
+  .tiny{font-size:10.5px;fill:#5B6470}
+  .mono{font-family:Consolas,"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:12px}
+  .t-accent{fill:#4F46E5}
+  .t-good{fill:#2F9E44}
+  .t-warn{fill:#D9480F}
+  .t-muted{fill:#5B6470}
+  .t-inv{fill:#FFFFFF}
+  .chip{fill:#4F46E5}
+  .chip-warn{fill:#D9480F}
+  .chip-good{fill:#2F9E44}
+  .chip-muted{fill:#5B6470}
+  @media (prefers-color-scheme:dark){
+    .bg{fill:#15171C}
+    .frame{stroke:#2A2E36}
+    .node{fill:#1D2027;stroke:#3A414C}
+    .node-soft{fill:#22262E}
+    .node-accent{fill:#23264A;stroke:#8E8CFF}
+    .node-good{fill:#183224;stroke:#5FD07A}
+    .node-warn{fill:#3A2116;stroke:#FF8A4C}
+    .zone{fill:#1A1C33;stroke:#8E8CFF}
+    .zone-plain{stroke:#58606C}
+    .zone-warn{fill:#2A1A13;stroke:#FF8A4C}
+    .bar{fill:#4B4F9E}
+    .bar-accent{fill:#8E8CFF}
+    .bar-muted{fill:#3A414C}
+    .bar-good{fill:#5FD07A}
+    .bar-warn{fill:#FF8A4C}
+    .edge{stroke:#8892A0}
+    .edge-accent{stroke:#8E8CFF}
+    .edge-good{stroke:#5FD07A}
+    .edge-warn{stroke:#FF8A4C}
+    .rule{stroke:#2A2E36}
+    .head{fill:#8892A0}
+    .head-accent{fill:#8E8CFF}
+    .head-good{fill:#5FD07A}
+    .head-warn{fill:#FF8A4C}
+    text{fill:#E6E8EB}
+    .subtitle,.small,.tiny,.t-muted{fill:#9AA4AF}
+    .t-accent{fill:#A5A3FF}
+    .t-good{fill:#5FD07A}
+    .t-warn{fill:#FF8A4C}
+    .t-inv{fill:#15171C}
+    .chip{fill:#8E8CFF}
+    .chip-warn{fill:#FF8A4C}
+    .chip-good{fill:#5FD07A}
+    .chip-muted{fill:#9AA4AF}
+  }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="0" y="0" width="960" height="480" rx="16"/>
+
+<text class="title" x="32" y="40">The same four tickets, before and after one adapter</text>
+<text class="subtitle" x="32" y="62">The base answers first. The adapter trains. Then the same base answers again with it loaded.</text>
+
+<!-- step chips -->
+<rect class="chip-muted" x="32" y="116" width="80" height="24" rx="12"/>
+<text class="tiny t-inv" x="72" y="132" text-anchor="middle" font-weight="700" letter-spacing="1">1 BEFORE</text>
+<rect class="chip" x="32" y="244" width="80" height="24" rx="12"/>
+<text class="tiny t-inv" x="72" y="260" text-anchor="middle" font-weight="700" letter-spacing="1">2 TRAIN</text>
+<rect class="chip-muted" x="32" y="372" width="80" height="24" rx="12"/>
+<text class="tiny t-inv" x="72" y="388" text-anchor="middle" font-weight="700" letter-spacing="1">3 AFTER</text>
+
+<!-- row 1: before -->
+<rect class="node" x="128" y="96" width="184" height="64" rx="10"/>
+<text class="label" x="220" y="123" text-anchor="middle">Base model</text>
+<text class="mono t-muted" x="220" y="143" text-anchor="middle">LFM2.5-350M</text>
+<line class="edge" x1="312" y1="128" x2="366" y2="128" marker-end="url(#arrow)"/>
+<text class="tiny" x="340" y="120" text-anchor="middle">answers</text>
+<rect class="node" x="368" y="96" width="184" height="64" rx="10"/>
+<text class="label" x="460" y="123" text-anchor="middle">4 held-out tickets</text>
+<text class="mono t-muted" x="460" y="143" text-anchor="middle">TKT-9000 … 9003</text>
+<line class="edge" x1="552" y1="128" x2="606" y2="128" marker-end="url(#arrow)"/>
+<text class="tiny" x="580" y="120" text-anchor="middle">graded</text>
+<rect class="node" x="608" y="96" width="320" height="64" rx="10"/>
+<text class="label" x="628" y="123">Before</text>
+<text class="small" x="628" y="143">right keys: exactly id and urgency</text>
+<text class="mono t-warn" x="908" y="134" text-anchor="end" font-weight="700">0/4</text>
+
+<!-- row 2: train -->
+<rect class="node" x="128" y="224" width="184" height="64" rx="10"/>
+<text class="label mono" x="220" y="251" text-anchor="middle">tickets.jsonl</text>
+<text class="small" x="220" y="271" text-anchor="middle">40 training pairs</text>
+<line class="edge-accent" x1="312" y1="256" x2="366" y2="256" marker-end="url(#arrow-accent)"/>
+<text class="tiny t-accent" x="340" y="248" text-anchor="middle">read by</text>
+<rect class="node-accent" x="368" y="224" width="184" height="64" rx="10"/>
+<text class="label" x="460" y="251" text-anchor="middle">Unsloth or PEFT</text>
+<text class="small" x="460" y="271" text-anchor="middle">GPU or CPU, 60 steps</text>
+<line class="edge-accent" x1="552" y1="256" x2="606" y2="256" marker-end="url(#arrow-accent)"/>
+<text class="tiny t-accent" x="580" y="248" text-anchor="middle">writes</text>
+<rect class="node-accent" x="608" y="224" width="320" height="64" rx="10"/>
+<text class="label mono" x="768" y="251" text-anchor="middle">adapter_model.safetensors</text>
+<text class="small" x="768" y="271" text-anchor="middle">0.69 MB: A and B at 12 sites</text>
+
+<!-- the adapter goes back onto the base -->
+<path class="edge-accent" d="M768,288 L768,320 L220,320 L220,350" marker-end="url(#arrow-accent)"/>
+<text class="mono t-accent" x="494" y="310" text-anchor="middle">PeftModel.from_pretrained(base, adapter)</text>
+
+<!-- row 3: after -->
+<rect class="node" x="128" y="352" width="184" height="64" rx="10"/>
+<text class="label" x="220" y="379" text-anchor="middle">Base + adapter</text>
+<text class="small" x="220" y="399" text-anchor="middle">same base, float32, CPU</text>
+<line class="edge" x1="312" y1="384" x2="366" y2="384" marker-end="url(#arrow)"/>
+<text class="tiny" x="340" y="376" text-anchor="middle">answers</text>
+<rect class="node" x="368" y="352" width="184" height="64" rx="10"/>
+<text class="label" x="460" y="379" text-anchor="middle">The same 4 tickets</text>
+<text class="mono t-muted" x="460" y="399" text-anchor="middle">TKT-9000 … 9003</text>
+<line class="edge" x1="552" y1="384" x2="606" y2="384" marker-end="url(#arrow)"/>
+<text class="tiny" x="580" y="376" text-anchor="middle">graded</text>
+<rect class="node-good" x="608" y="352" width="320" height="64" rx="10"/>
+<text class="label" x="628" y="379">After</text>
+<text class="small" x="628" y="399">parses · right keys · id right</text>
+<text class="mono t-good" x="908" y="390" text-anchor="end" font-weight="700">4/4 · 4/4 · 4/4</text>
+
+<text class="tiny" x="32" y="452">Scores are from one measured run. Your notebook prints its own; read the id column, not the loss.</text>
+</svg>

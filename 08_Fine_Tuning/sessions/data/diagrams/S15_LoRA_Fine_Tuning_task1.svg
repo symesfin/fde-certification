@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 464" role="img" aria-labelledby="title desc">
+<title id="title">Most problems leave before they reach fine-tuning</title>
+<desc id="desc">A flowchart of five questions asked in order. A missing fact exits to retrieval; a wrong answer shape exits to prompting, then constrained decoding; right but too slow or too dear exits to a smaller model, possibly fine-tuned. Only a task no prompt can do, or house style at volume, reaches fine-tuning, which still costs a model to host, an artifact to version, an eval to re-run and a retraining job. Dana's ticket router takes the third exit, because Finance pays per ticket and Security wants the tickets to stay inside.</desc>
+<style>
+  .bg{fill:#FBFAF7}
+  .frame{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .node{fill:#FFFFFF;stroke:#CBD2DA;stroke-width:1.25}
+  .node-soft{fill:#F2F1EC;stroke:none}
+  .node-accent{fill:#EEF0FF;stroke:#4F46E5;stroke-width:1.75}
+  .node-good{fill:#EAF7EE;stroke:#2F9E44;stroke-width:1.5}
+  .node-warn{fill:#FFF1E8;stroke:#D9480F;stroke-width:1.5}
+  .zone{fill:#F4F5FF;stroke:#4F46E5;stroke-width:1.5;stroke-dasharray:6 4}
+  .zone-plain{fill:none;stroke:#AEB6C0;stroke-width:1.25;stroke-dasharray:4 4}
+  .zone-warn{fill:#FFF6F0;stroke:#D9480F;stroke-width:1.5;stroke-dasharray:6 4}
+  .bar{fill:#B9C0FF}
+  .bar-accent{fill:#4F46E5}
+  .bar-muted{fill:#D5D9DE}
+  .bar-good{fill:#2F9E44}
+  .bar-warn{fill:#D9480F}
+  .edge{fill:none;stroke:#7D8794;stroke-width:1.5}
+  .edge-accent{fill:none;stroke:#4F46E5;stroke-width:2}
+  .edge-good{fill:none;stroke:#2F9E44;stroke-width:2}
+  .edge-warn{fill:none;stroke:#D9480F;stroke-width:2}
+  .dashed{stroke-dasharray:5 4}
+  .rule{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .head{fill:#7D8794}
+  .head-accent{fill:#4F46E5}
+  .head-good{fill:#2F9E44}
+  .head-warn{fill:#D9480F}
+  text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;fill:#1F2328;font-size:13px}
+  .title{font-size:17px;font-weight:650}
+  .subtitle{font-size:13px;fill:#5B6470}
+  .label{font-size:13px;font-weight:600}
+  .small{font-size:11.5px;fill:#5B6470}
+  .tiny{font-size:10.5px;fill:#5B6470}
+  .mono{font-family:Consolas,"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:12px}
+  .t-accent{fill:#4F46E5}
+  .t-good{fill:#2F9E44}
+  .t-warn{fill:#D9480F}
+  .t-muted{fill:#5B6470}
+  .t-inv{fill:#FFFFFF}
+  .chip{fill:#4F46E5}
+  .chip-warn{fill:#D9480F}
+  .chip-good{fill:#2F9E44}
+  .chip-muted{fill:#5B6470}
+  @media (prefers-color-scheme:dark){
+    .bg{fill:#15171C}
+    .frame{stroke:#2A2E36}
+    .node{fill:#1D2027;stroke:#3A414C}
+    .node-soft{fill:#22262E}
+    .node-accent{fill:#23264A;stroke:#8E8CFF}
+    .node-good{fill:#183224;stroke:#5FD07A}
+    .node-warn{fill:#3A2116;stroke:#FF8A4C}
+    .zone{fill:#1A1C33;stroke:#8E8CFF}
+    .zone-plain{stroke:#58606C}
+    .zone-warn{fill:#2A1A13;stroke:#FF8A4C}
+    .bar{fill:#4B4F9E}
+    .bar-accent{fill:#8E8CFF}
+    .bar-muted{fill:#3A414C}
+    .bar-good{fill:#5FD07A}
+    .bar-warn{fill:#FF8A4C}
+    .edge{stroke:#8892A0}
+    .edge-accent{stroke:#8E8CFF}
+    .edge-good{stroke:#5FD07A}
+    .edge-warn{stroke:#FF8A4C}
+    .rule{stroke:#2A2E36}
+    .head{fill:#8892A0}
+    .head-accent{fill:#8E8CFF}
+    .head-good{fill:#5FD07A}
+    .head-warn{fill:#FF8A4C}
+    text{fill:#E6E8EB}
+    .subtitle,.small,.tiny,.t-muted{fill:#9AA4AF}
+    .t-accent{fill:#A5A3FF}
+    .t-good{fill:#5FD07A}
+    .t-warn{fill:#FF8A4C}
+    .t-inv{fill:#15171C}
+    .chip{fill:#8E8CFF}
+    .chip-warn{fill:#FF8A4C}
+    .chip-good{fill:#5FD07A}
+    .chip-muted{fill:#9AA4AF}
+  }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="0" y="0" width="960" height="464" rx="16"/>
+
+<text class="title" x="32" y="40">Most problems leave before they reach fine-tuning</text>
+<text class="subtitle" x="32" y="62">Ask in order. Fine-tuning is the last exit because of what it costs after training.</text>
+
+<!-- the five questions -->
+<rect class="node" x="32" y="88" width="152" height="80" rx="10"/>
+<text class="tiny" x="46" y="106" font-weight="700">1</text>
+<text class="label" x="108" y="132" text-anchor="middle">Does not know</text>
+<text class="label" x="108" y="150" text-anchor="middle">a fact?</text>
+
+<rect class="node" x="218" y="88" width="152" height="80" rx="10"/>
+<text class="tiny" x="232" y="106" font-weight="700">2</text>
+<text class="label" x="294" y="132" text-anchor="middle">Knows it, but</text>
+<text class="label" x="294" y="150" text-anchor="middle">wrong shape?</text>
+
+<rect class="node-accent" x="404" y="88" width="152" height="80" rx="10"/>
+<text class="tiny t-accent" x="418" y="106" font-weight="700">3</text>
+<text class="label" x="480" y="132" text-anchor="middle">Right, but too</text>
+<text class="label" x="480" y="150" text-anchor="middle">slow or too dear?</text>
+
+<rect class="node" x="590" y="88" width="152" height="80" rx="10"/>
+<text class="tiny" x="604" y="106" font-weight="700">4</text>
+<text class="label" x="666" y="132" text-anchor="middle">Can't do it in</text>
+<text class="label" x="666" y="150" text-anchor="middle">any prompt?</text>
+
+<rect class="node" x="776" y="88" width="152" height="80" rx="10"/>
+<text class="tiny" x="790" y="106" font-weight="700">5</text>
+<text class="label" x="852" y="132" text-anchor="middle">Needs house style,</text>
+<text class="label" x="852" y="150" text-anchor="middle">at volume?</text>
+
+<!-- "no" moves right -->
+<line class="edge-accent" x1="184" y1="128" x2="216" y2="128" marker-end="url(#arrow-accent)"/>
+<text class="tiny t-accent" x="200" y="120" text-anchor="middle">no</text>
+<line class="edge-accent" x1="370" y1="128" x2="402" y2="128" marker-end="url(#arrow-accent)"/>
+<text class="tiny t-accent" x="386" y="120" text-anchor="middle">no</text>
+<line class="edge" x1="556" y1="128" x2="588" y2="128" marker-end="url(#arrow)"/>
+<text class="tiny" x="572" y="120" text-anchor="middle">no</text>
+<line class="edge" x1="742" y1="128" x2="774" y2="128" marker-end="url(#arrow)"/>
+<text class="tiny" x="758" y="120" text-anchor="middle">no</text>
+
+<!-- "yes" exits down -->
+<line class="edge" x1="108" y1="168" x2="108" y2="222" marker-end="url(#arrow)"/>
+<text class="tiny" x="116" y="199">yes</text>
+<line class="edge" x1="294" y1="168" x2="294" y2="222" marker-end="url(#arrow)"/>
+<text class="tiny" x="302" y="199">yes</text>
+<line class="edge-accent" x1="480" y1="168" x2="480" y2="222" marker-end="url(#arrow-accent)"/>
+<text class="tiny t-accent" x="488" y="199">yes</text>
+<line class="edge" x1="666" y1="168" x2="666" y2="222" marker-end="url(#arrow)"/>
+<text class="tiny" x="674" y="199">yes</text>
+<line class="edge" x1="852" y1="168" x2="852" y2="222" marker-end="url(#arrow)"/>
+<text class="tiny" x="860" y="199">yes</text>
+
+<!-- the exits -->
+<rect class="node-soft" x="32" y="224" width="152" height="72" rx="10"/>
+<text class="label" x="108" y="252" text-anchor="middle">Retrieval</text>
+<text class="small" x="108" y="272" text-anchor="middle">supplies the facts</text>
+
+<rect class="node-soft" x="218" y="224" width="152" height="72" rx="10"/>
+<text class="label" x="294" y="252" text-anchor="middle">Prompting</text>
+<text class="small" x="294" y="272" text-anchor="middle">then constrained</text>
+<text class="small" x="294" y="287" text-anchor="middle">decoding</text>
+
+<rect class="node-accent" x="404" y="224" width="152" height="72" rx="10"/>
+<text class="label" x="480" y="252" text-anchor="middle">A smaller model</text>
+<text class="small" x="480" y="272" text-anchor="middle">possibly fine-tuned</text>
+
+<rect class="node-accent" x="590" y="224" width="338" height="72" rx="10"/>
+<text class="label" x="759" y="252" text-anchor="middle">Fine-tuning</text>
+<text class="small t-accent" x="759" y="272" text-anchor="middle">the last resort</text>
+
+
+<!-- what fine-tuning keeps costing -->
+<text class="tiny" x="672" y="328" letter-spacing="1.5" font-weight="700">WHAT IT COSTS AFTER TRAINING</text>
+<text class="small" x="672" y="350">a model to host</text>
+<text class="small" x="672" y="368">an artifact to version</text>
+<text class="small" x="672" y="386">an eval to re-run whenever anything changes</text>
+<text class="small" x="672" y="404">a retraining job every time the task drifts</text>
+
+<!-- Dana -->
+<line class="edge-accent" x1="480" y1="296" x2="480" y2="334" marker-end="url(#arrow-accent)"/>
+<rect class="node" x="320" y="336" width="320" height="96" rx="10"/>
+<text class="label" x="340" y="362">Dana's ticket router</text>
+<text class="small" x="340" y="382">Finance: a frontier model, paid per ticket</text>
+<text class="small" x="340" y="400">Security: tickets must stay inside</text>
+<text class="small t-accent" x="340" y="418">So: a 350M model, fine-tuned on the format</text>
+</svg>
