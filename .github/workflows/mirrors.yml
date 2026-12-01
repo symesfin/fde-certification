@@ -51,6 +51,9 @@ jobs:
       - uses: astral-sh/setup-uv@v9.0.0
         with:
           enable-cache: true
+      # `week8` is deliberately absent: S15 imports torch/PEFT behind a run-button
+      # guard, so this job never reaches it and installing 2 GB of wheels would buy
+      # nothing. S16 needs only the root environment.
       - run: uv sync --frozen --group dev --group harness --group week3 --group week4 --group week5 --group week6 --group week7
       - name: Run every notebook, both formats
         run: uv run --group dev --group harness --group week3 --group week4 --group week5 --group week6 --group week7 python scripts/check_execute.py

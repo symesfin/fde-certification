@@ -89,6 +89,11 @@ week7 = [
     "langchain-openai>=1.5",      # S13, S14 -- the chat model, through any OpenAI-compatible endpoint
     "deepagents>=0.7.6",          # S14 -- loop engineering with Deep Agents
 ]
+week8 = [
+    "peft>=0.21",                 # S15 -- LoRA on CPU when there is no GPU
+    "torch>=2.6",                 # S15 -- same pin as `local`
+    "transformers>=5.0",          # S15 -- same pin as `local`
+]
 
 # ---------------------------------------------------------------------------
 # torch wheels: CPU by default, and that is a real choice, not a limitation.
@@ -127,7 +132,6 @@ torch = [{ index = "pytorch" }]
 # and FAILS if one of them gains a consumer, so the entry has to be removed the
 # week it arrives. Keep this list empty in the repository every week ships from.
 helpers-pending = [
-    "adapter",      # fine-tuning
     "embeddings",   # dense retrieval -- the Week 3 bonus swap; no session imports it yet
     "llm",          # the packaged model call, referenced from retrieval onward
     "memory",       # memory
@@ -163,6 +167,7 @@ sandbox-only = [
     "langchain-openai",
     "deepagents",
     "langmem",
+    "peft",
 ]
 
 [tool.uv]

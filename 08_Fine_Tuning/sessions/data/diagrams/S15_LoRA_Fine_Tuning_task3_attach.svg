@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 528" role="img" aria-labelledby="title desc">
+<title id="title">Only q_proj and v_proj get an adapter, in 6 of the 16 layers</title>
+<desc id="desc">One attention layer of LFM2.5-350M, drawn out. The input x feeds q_proj, k_proj and v_proj. q_proj and v_proj each get a small A then B bypass whose output is added to theirs; k_proj, out_proj, the MLP and the embeddings stay frozen, and so do the original q_proj and v_proj weights. Only 6 of the model's 16 layers are attention layers, so there are 12 adapter sites: 6 times (16,384 plus 12,288) is 172,032 trainable parameters of 354,656,000, or 0.049 percent.</desc>
+<style>
+  .bg{fill:#FBFAF7}
+  .frame{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .node{fill:#FFFFFF;stroke:#CBD2DA;stroke-width:1.25}
+  .node-soft{fill:#F2F1EC;stroke:none}
+  .node-accent{fill:#EEF0FF;stroke:#4F46E5;stroke-width:1.75}
+  .node-good{fill:#EAF7EE;stroke:#2F9E44;stroke-width:1.5}
+  .node-warn{fill:#FFF1E8;stroke:#D9480F;stroke-width:1.5}
+  .zone{fill:#F4F5FF;stroke:#4F46E5;stroke-width:1.5;stroke-dasharray:6 4}
+  .zone-plain{fill:none;stroke:#AEB6C0;stroke-width:1.25;stroke-dasharray:4 4}
+  .zone-warn{fill:#FFF6F0;stroke:#D9480F;stroke-width:1.5;stroke-dasharray:6 4}
+  .bar{fill:#B9C0FF}
+  .bar-accent{fill:#4F46E5}
+  .bar-muted{fill:#D5D9DE}
+  .bar-good{fill:#2F9E44}
+  .bar-warn{fill:#D9480F}
+  .edge{fill:none;stroke:#7D8794;stroke-width:1.5}
+  .edge-accent{fill:none;stroke:#4F46E5;stroke-width:2}
+  .edge-good{fill:none;stroke:#2F9E44;stroke-width:2}
+  .edge-warn{fill:none;stroke:#D9480F;stroke-width:2}
+  .dashed{stroke-dasharray:5 4}
+  .rule{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .head{fill:#7D8794}
+  .head-accent{fill:#4F46E5}
+  .head-good{fill:#2F9E44}
+  .head-warn{fill:#D9480F}
+  text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;fill:#1F2328;font-size:13px}
+  .title{font-size:17px;font-weight:650}
+  .subtitle{font-size:13px;fill:#5B6470}
+  .label{font-size:13px;font-weight:600}
+  .small{font-size:11.5px;fill:#5B6470}
+  .tiny{font-size:10.5px;fill:#5B6470}
+  .mono{font-family:Consolas,"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:12px}
+  .t-accent{fill:#4F46E5}
+  .t-good{fill:#2F9E44}
+  .t-warn{fill:#D9480F}
+  .t-muted{fill:#5B6470}
+  .t-inv{fill:#FFFFFF}
+  .chip{fill:#4F46E5}
+  .chip-warn{fill:#D9480F}
+  .chip-good{fill:#2F9E44}
+  .chip-muted{fill:#5B6470}
+  @media (prefers-color-scheme:dark){
+    .bg{fill:#15171C}
+    .frame{stroke:#2A2E36}
+    .node{fill:#1D2027;stroke:#3A414C}
+    .node-soft{fill:#22262E}
+    .node-accent{fill:#23264A;stroke:#8E8CFF}
+    .node-good{fill:#183224;stroke:#5FD07A}
+    .node-warn{fill:#3A2116;stroke:#FF8A4C}
+    .zone{fill:#1A1C33;stroke:#8E8CFF}
+    .zone-plain{stroke:#58606C}
+    .zone-warn{fill:#2A1A13;stroke:#FF8A4C}
+    .bar{fill:#4B4F9E}
+    .bar-accent{fill:#8E8CFF}
+    .bar-muted{fill:#3A414C}
+    .bar-good{fill:#5FD07A}
+    .bar-warn{fill:#FF8A4C}
+    .edge{stroke:#8892A0}
+    .edge-accent{stroke:#8E8CFF}
+    .edge-good{stroke:#5FD07A}
+    .edge-warn{stroke:#FF8A4C}
+    .rule{stroke:#2A2E36}
+    .head{fill:#8892A0}
+    .head-accent{fill:#8E8CFF}
+    .head-good{fill:#5FD07A}
+    .head-warn{fill:#FF8A4C}
+    text{fill:#E6E8EB}
+    .subtitle,.small,.tiny,.t-muted{fill:#9AA4AF}
+    .t-accent{fill:#A5A3FF}
+    .t-good{fill:#5FD07A}
+    .t-warn{fill:#FF8A4C}
+    .t-inv{fill:#15171C}
+    .chip{fill:#8E8CFF}
+    .chip-warn{fill:#FF8A4C}
+    .chip-good{fill:#5FD07A}
+    .chip-muted{fill:#9AA4AF}
+  }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="0" y="0" width="960" height="528" rx="16"/>
+
+<text class="title" x="32" y="40">Only q_proj and v_proj get an adapter, in 6 of the 16 layers</text>
+<text class="subtitle" x="32" y="62">Every original weight stays frozen, including q_proj's and v_proj's own. Only A and B train.</text>
+
+<!-- one attention layer -->
+<rect class="zone-plain" x="32" y="84" width="624" height="300" rx="14"/>
+<text class="tiny" x="48" y="108" letter-spacing="1.5" font-weight="700">ONE ATTENTION LAYER</text>
+<rect class="node-soft" x="488" y="97" width="14" height="14" rx="3"/>
+<rect class="frame" x="488" y="97" width="14" height="14" rx="3"/>
+<text class="small" x="508" y="108">frozen</text>
+<rect class="node-accent" x="568" y="97" width="14" height="14" rx="3"/>
+<text class="small" x="588" y="108">trains</text>
+
+<!-- input and its bus -->
+<rect class="node" x="48" y="208" width="56" height="40" rx="10"/>
+<text class="label mono" x="76" y="232" text-anchor="middle">x</text>
+<line class="edge" x1="104" y1="228" x2="124" y2="228"/>
+<line class="edge" x1="124" y1="140" x2="124" y2="320"/>
+<line class="edge" x1="124" y1="140" x2="142" y2="140" marker-end="url(#arrow)"/>
+<line class="edge-accent" x1="124" y1="176" x2="142" y2="176" marker-end="url(#arrow-accent)"/>
+<line class="edge" x1="124" y1="228" x2="142" y2="228" marker-end="url(#arrow)"/>
+<line class="edge" x1="124" y1="284" x2="142" y2="284" marker-end="url(#arrow)"/>
+<line class="edge-accent" x1="124" y1="320" x2="142" y2="320" marker-end="url(#arrow-accent)"/>
+
+<!-- q_proj and its bypass -->
+<rect class="node-soft" x="144" y="124" width="128" height="32" rx="8"/>
+<text class="mono" x="208" y="145" text-anchor="middle">q_proj</text>
+<rect class="node-accent" x="144" y="164" width="56" height="24" rx="6"/>
+<text class="label" x="172" y="181" text-anchor="middle">A</text>
+<rect class="node-accent" x="216" y="164" width="56" height="24" rx="6"/>
+<text class="label" x="244" y="181" text-anchor="middle">B</text>
+<line class="edge-accent" x1="200" y1="176" x2="214" y2="176" marker-end="url(#arrow-accent)"/>
+<line class="edge" x1="272" y1="140" x2="285" y2="140" marker-end="url(#arrow)"/>
+<path class="edge-accent" d="M272,176 L296,176 L296,151" marker-end="url(#arrow-accent)"/>
+<circle class="node-accent" cx="296" cy="140" r="9"/>
+<line class="edge-accent" x1="291" y1="140" x2="301" y2="140" stroke-width="1.75"/>
+<line class="edge-accent" x1="296" y1="135" x2="296" y2="145" stroke-width="1.75"/>
+<line class="edge" x1="305" y1="140" x2="334" y2="140" marker-end="url(#arrow)"/>
+
+<!-- k_proj, untouched -->
+<rect class="node-soft" x="144" y="212" width="128" height="32" rx="8"/>
+<text class="mono" x="208" y="233" text-anchor="middle">k_proj</text>
+<line class="edge" x1="272" y1="228" x2="334" y2="228" marker-end="url(#arrow)"/>
+
+<!-- v_proj and its bypass -->
+<rect class="node-soft" x="144" y="268" width="128" height="32" rx="8"/>
+<text class="mono" x="208" y="289" text-anchor="middle">v_proj</text>
+<rect class="node-accent" x="144" y="308" width="56" height="24" rx="6"/>
+<text class="label" x="172" y="325" text-anchor="middle">A</text>
+<rect class="node-accent" x="216" y="308" width="56" height="24" rx="6"/>
+<text class="label" x="244" y="325" text-anchor="middle">B</text>
+<line class="edge-accent" x1="200" y1="320" x2="214" y2="320" marker-end="url(#arrow-accent)"/>
+<line class="edge" x1="272" y1="284" x2="285" y2="284" marker-end="url(#arrow)"/>
+<path class="edge-accent" d="M272,320 L296,320 L296,295" marker-end="url(#arrow-accent)"/>
+<circle class="node-accent" cx="296" cy="284" r="9"/>
+<line class="edge-accent" x1="291" y1="284" x2="301" y2="284" stroke-width="1.75"/>
+<line class="edge-accent" x1="296" y1="279" x2="296" y2="289" stroke-width="1.75"/>
+<line class="edge" x1="305" y1="284" x2="334" y2="284" marker-end="url(#arrow)"/>
+
+<!-- the rest of the layer -->
+<rect class="node-soft" x="336" y="124" width="80" height="208" rx="10"/>
+<text class="label" x="376" y="232" text-anchor="middle">attention</text>
+<line class="edge" x1="416" y1="228" x2="438" y2="228" marker-end="url(#arrow)"/>
+<rect class="node-soft" x="440" y="208" width="88" height="40" rx="10"/>
+<text class="mono" x="484" y="232" text-anchor="middle">out_proj</text>
+<line class="edge" x1="528" y1="228" x2="550" y2="228" marker-end="url(#arrow)"/>
+<rect class="node-soft" x="552" y="208" width="80" height="40" rx="10"/>
+<text class="label" x="592" y="232" text-anchor="middle">MLP</text>
+<text class="tiny" x="592" y="266" text-anchor="middle">to the next layer</text>
+
+<text class="mono t-muted" x="48" y="364">q = W_q x + (alpha / r) · B A x</text>
+<text class="tiny" x="640" y="364" text-anchor="end">B starts at zero, so attaching it changes nothing</text>
+
+<!-- the count -->
+<rect class="node" x="680" y="84" width="248" height="300" rx="10"/>
+<text class="tiny t-accent" x="700" y="108" letter-spacing="1.5" font-weight="700">WHAT TRAINS, r = 8</text>
+<text class="mono" x="700" y="138">q_proj</text>
+<text class="mono" x="908" y="138" text-anchor="end">16,384</text>
+<text class="mono t-muted" x="700" y="156">A 8×1024 + B 1024×8</text>
+<text class="mono" x="700" y="186">v_proj</text>
+<text class="mono" x="908" y="186" text-anchor="end">12,288</text>
+<text class="mono t-muted" x="700" y="204">A 8×1024 + B 512×8</text>
+<line class="rule" x1="700" y1="220" x2="908" y2="220"/>
+<text class="small" x="700" y="242">per attention layer</text>
+<text class="mono" x="908" y="242" text-anchor="end">28,672</text>
+<text class="small" x="700" y="264">× 6 attention layers</text>
+<text class="mono t-accent" x="908" y="264" text-anchor="end" font-weight="700">172,032</text>
+<line class="rule" x1="700" y1="280" x2="908" y2="280"/>
+<text class="title t-accent" x="700" y="314">0.049%</text>
+<text class="small" x="776" y="314">of 354,656,000</text>
+<text class="small" x="700" y="344">12 adapter sites. Read this number</text>
+<text class="small" x="700" y="362">before you read any output.</text>
+
+<!-- the whole model -->
+<text class="tiny" x="32" y="410" letter-spacing="1.5" font-weight="700">EMBEDDINGS AND THE 16 LAYERS</text>
+<rect class="node-soft" x="32" y="420" width="144" height="44" rx="8"/>
+<text class="mono" x="104" y="438" text-anchor="middle">embed_tokens</text>
+<text class="tiny" x="104" y="455" text-anchor="middle">65,536 × 1,024</text>
+
+<rect class="node-soft"   x="192" y="420" width="40" height="44" rx="6"/><text class="tiny" x="212" y="446" text-anchor="middle">conv</text>
+<rect class="node-soft"   x="238" y="420" width="40" height="44" rx="6"/><text class="tiny" x="258" y="446" text-anchor="middle">conv</text>
+<rect class="node-accent" x="284" y="420" width="40" height="44" rx="6"/><text class="tiny t-accent" x="304" y="446" text-anchor="middle" font-weight="700">attn</text>
+<rect class="node-soft"   x="330" y="420" width="40" height="44" rx="6"/><text class="tiny" x="350" y="446" text-anchor="middle">conv</text>
+<rect class="node-soft"   x="376" y="420" width="40" height="44" rx="6"/><text class="tiny" x="396" y="446" text-anchor="middle">conv</text>
+<rect class="node-accent" x="422" y="420" width="40" height="44" rx="6"/><text class="tiny t-accent" x="442" y="446" text-anchor="middle" font-weight="700">attn</text>
+<rect class="node-soft"   x="468" y="420" width="40" height="44" rx="6"/><text class="tiny" x="488" y="446" text-anchor="middle">conv</text>
+<rect class="node-soft"   x="514" y="420" width="40" height="44" rx="6"/><text class="tiny" x="534" y="446" text-anchor="middle">conv</text>
+<rect class="node-accent" x="560" y="420" width="40" height="44" rx="6"/><text class="tiny t-accent" x="580" y="446" text-anchor="middle" font-weight="700">attn</text>
+<rect class="node-soft"   x="606" y="420" width="40" height="44" rx="6"/><text class="tiny" x="626" y="446" text-anchor="middle">conv</text>
+<rect class="node-accent" x="652" y="420" width="40" height="44" rx="6"/><text class="tiny t-accent" x="672" y="446" text-anchor="middle" font-weight="700">attn</text>
+<rect class="node-soft"   x="698" y="420" width="40" height="44" rx="6"/><text class="tiny" x="718" y="446" text-anchor="middle">conv</text>
+<rect class="node-accent" x="744" y="420" width="40" height="44" rx="6"/><text class="tiny t-accent" x="764" y="446" text-anchor="middle" font-weight="700">attn</text>
+<rect class="node-soft"   x="790" y="420" width="40" height="44" rx="6"/><text class="tiny" x="810" y="446" text-anchor="middle">conv</text>
+<rect class="node-accent" x="836" y="420" width="40" height="44" rx="6"/><text class="tiny t-accent" x="856" y="446" text-anchor="middle" font-weight="700">attn</text>
+<rect class="node-soft"   x="882" y="420" width="40" height="44" rx="6"/><text class="tiny" x="902" y="446" text-anchor="middle">conv</text>
+
+<text class="tiny" x="212" y="480" text-anchor="middle">0</text>
+<text class="tiny" x="304" y="480" text-anchor="middle">2</text>
+<text class="tiny" x="442" y="480" text-anchor="middle">5</text>
+<text class="tiny" x="580" y="480" text-anchor="middle">8</text>
+<text class="tiny" x="672" y="480" text-anchor="middle">10</text>
+<text class="tiny" x="764" y="480" text-anchor="middle">12</text>
+<text class="tiny" x="856" y="480" text-anchor="middle">14</text>
+<text class="tiny" x="902" y="480" text-anchor="middle">15</text>
+<text class="small" x="32" y="506">Ten layers are convolutions with no q_proj or v_proj, so 6 layers × 2 projections = 12 adapter sites.</text>
+</svg>

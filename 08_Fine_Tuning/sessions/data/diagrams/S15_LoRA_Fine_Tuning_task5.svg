@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" role="img" aria-labelledby="title desc">
+<title id="title">Keep adapters beside one base, or fold one in and ship a single file</title>
+<desc id="desc">Two ways to deploy the same fine-tune. Left: one frozen LFM2.5-350M base loaded once, with three small adapters beside it, triage, summarisation and a second unit's format, and a router that picks one adapter per request. Right: the adapter is merged into a full float32 copy of the weights, about 1.4 GB, then quantised with q4_k_m to a single 229 MB GGUF file, LFM2.5-350M.Q4_K_M.gguf, that llama.cpp serves; unsloth export does both steps in one command. On one scale the 0.69 MB adapter is too thin to see beside the 229 MB GGUF and the 1.4 GB merged copy.</desc>
+<style>
+  .bg{fill:#FBFAF7}
+  .frame{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .node{fill:#FFFFFF;stroke:#CBD2DA;stroke-width:1.25}
+  .node-soft{fill:#F2F1EC;stroke:none}
+  .node-accent{fill:#EEF0FF;stroke:#4F46E5;stroke-width:1.75}
+  .node-good{fill:#EAF7EE;stroke:#2F9E44;stroke-width:1.5}
+  .node-warn{fill:#FFF1E8;stroke:#D9480F;stroke-width:1.5}
+  .zone{fill:#F4F5FF;stroke:#4F46E5;stroke-width:1.5;stroke-dasharray:6 4}
+  .zone-plain{fill:none;stroke:#AEB6C0;stroke-width:1.25;stroke-dasharray:4 4}
+  .zone-warn{fill:#FFF6F0;stroke:#D9480F;stroke-width:1.5;stroke-dasharray:6 4}
+  .bar{fill:#B9C0FF}
+  .bar-accent{fill:#4F46E5}
+  .bar-muted{fill:#D5D9DE}
+  .bar-good{fill:#2F9E44}
+  .bar-warn{fill:#D9480F}
+  .edge{fill:none;stroke:#7D8794;stroke-width:1.5}
+  .edge-accent{fill:none;stroke:#4F46E5;stroke-width:2}
+  .edge-good{fill:none;stroke:#2F9E44;stroke-width:2}
+  .edge-warn{fill:none;stroke:#D9480F;stroke-width:2}
+  .dashed{stroke-dasharray:5 4}
+  .rule{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .head{fill:#7D8794}
+  .head-accent{fill:#4F46E5}
+  .head-good{fill:#2F9E44}
+  .head-warn{fill:#D9480F}
+  text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;fill:#1F2328;font-size:13px}
+  .title{font-size:17px;font-weight:650}
+  .subtitle{font-size:13px;fill:#5B6470}
+  .label{font-size:13px;font-weight:600}
+  .small{font-size:11.5px;fill:#5B6470}
+  .tiny{font-size:10.5px;fill:#5B6470}
+  .mono{font-family:Consolas,"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:12px}
+  .t-accent{fill:#4F46E5}
+  .t-good{fill:#2F9E44}
+  .t-warn{fill:#D9480F}
+  .t-muted{fill:#5B6470}
+  .t-inv{fill:#FFFFFF}
+  .chip{fill:#4F46E5}
+  .chip-warn{fill:#D9480F}
+  .chip-good{fill:#2F9E44}
+  .chip-muted{fill:#5B6470}
+  @media (prefers-color-scheme:dark){
+    .bg{fill:#15171C}
+    .frame{stroke:#2A2E36}
+    .node{fill:#1D2027;stroke:#3A414C}
+    .node-soft{fill:#22262E}
+    .node-accent{fill:#23264A;stroke:#8E8CFF}
+    .node-good{fill:#183224;stroke:#5FD07A}
+    .node-warn{fill:#3A2116;stroke:#FF8A4C}
+    .zone{fill:#1A1C33;stroke:#8E8CFF}
+    .zone-plain{stroke:#58606C}
+    .zone-warn{fill:#2A1A13;stroke:#FF8A4C}
+    .bar{fill:#4B4F9E}
+    .bar-accent{fill:#8E8CFF}
+    .bar-muted{fill:#3A414C}
+    .bar-good{fill:#5FD07A}
+    .bar-warn{fill:#FF8A4C}
+    .edge{stroke:#8892A0}
+    .edge-accent{stroke:#8E8CFF}
+    .edge-good{stroke:#5FD07A}
+    .edge-warn{stroke:#FF8A4C}
+    .rule{stroke:#2A2E36}
+    .head{fill:#8892A0}
+    .head-accent{fill:#8E8CFF}
+    .head-good{fill:#5FD07A}
+    .head-warn{fill:#FF8A4C}
+    text{fill:#E6E8EB}
+    .subtitle,.small,.tiny,.t-muted{fill:#9AA4AF}
+    .t-accent{fill:#A5A3FF}
+    .t-good{fill:#5FD07A}
+    .t-warn{fill:#FF8A4C}
+    .t-inv{fill:#15171C}
+    .chip{fill:#8E8CFF}
+    .chip-warn{fill:#FF8A4C}
+    .chip-good{fill:#5FD07A}
+    .chip-muted{fill:#9AA4AF}
+  }
+</style>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head-accent" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="0" y="0" width="960" height="512" rx="16"/>
+
+<text class="title" x="32" y="40">Keep adapters beside one base, or fold one in and ship a single file</text>
+<text class="subtitle" x="32" y="62">Separate: many tasks share one loaded model. Merged: base-model speed, one full copy per task.</text>
+
+<!-- LEFT: separate adapters -->
+<rect class="zone-plain" x="32" y="84" width="440" height="308" rx="14"/>
+<text class="tiny" x="48" y="108" letter-spacing="1.5" font-weight="700">KEEP THE ADAPTER SEPARATE</text>
+
+<line class="edge" x1="98" y1="124" x2="98" y2="178" marker-end="url(#arrow)"/>
+<text class="tiny" x="90" y="146" text-anchor="end">requests</text>
+<rect class="node" x="48" y="180" width="100" height="64" rx="10"/>
+<text class="label" x="98" y="206" text-anchor="middle">Router</text>
+<text class="small" x="98" y="225" text-anchor="middle">one per request</text>
+
+<rect class="node" x="176" y="132" width="128" height="40" rx="10"/>
+<text class="label" x="240" y="157" text-anchor="middle">summarisation</text>
+<rect class="node-accent" x="176" y="192" width="128" height="40" rx="10"/>
+<text class="label" x="240" y="210" text-anchor="middle">ticket triage</text>
+<text class="tiny t-accent" x="240" y="225" text-anchor="middle">0.69 MB</text>
+<rect class="node" x="176" y="252" width="128" height="40" rx="10"/>
+<text class="label" x="240" y="277" text-anchor="middle">team B's format</text>
+
+<path class="edge dashed" d="M162,212 L162,152 L174,152"/>
+<path class="edge dashed" d="M162,212 L162,272 L174,272"/>
+<line class="edge-accent" x1="148" y1="212" x2="174" y2="212" marker-end="url(#arrow-accent)"/>
+<line class="edge-accent" x1="304" y1="212" x2="334" y2="212" marker-end="url(#arrow-accent)"/>
+<text class="tiny t-accent" x="320" y="204" text-anchor="middle">adds</text>
+
+<rect class="node-soft" x="336" y="132" width="120" height="160" rx="10"/>
+<rect class="frame" x="336" y="132" width="120" height="160" rx="10"/>
+<rect class="chip-muted" x="366" y="144" width="60" height="20" rx="10"/>
+<text class="tiny t-inv" x="396" y="158" text-anchor="middle" font-weight="700">frozen</text>
+<text class="label" x="396" y="204" text-anchor="middle">Base model</text>
+<text class="mono t-muted" x="396" y="224" text-anchor="middle">LFM2.5-350M</text>
+<text class="small" x="396" y="244" text-anchor="middle">loaded once</text>
+<text class="tiny" x="396" y="278" text-anchor="middle">0.7 GB download</text>
+
+<text class="small" x="48" y="330">One model in memory serves every task.</text>
+<text class="small" x="48" y="348">Each adapter is megabytes, swapped per request.</text>
+<text class="small" x="48" y="366">The adapter card lets the router refuse a wrong base.</text>
+
+<!-- RIGHT: merged and quantised -->
+<rect class="zone-plain" x="488" y="84" width="440" height="308" rx="14"/>
+<text class="tiny" x="504" y="108" letter-spacing="1.5" font-weight="700">MERGE, THEN QUANTISE</text>
+
+<rect class="node" x="504" y="124" width="200" height="48" rx="10"/>
+<text class="label" x="604" y="146" text-anchor="middle">Base + adapter</text>
+<text class="small" x="604" y="163" text-anchor="middle">W + (alpha / r) · B @ A</text>
+<line class="edge" x1="604" y1="172" x2="604" y2="206" marker-end="url(#arrow)"/>
+<text class="mono t-muted" x="616" y="194">merge_and_unload()</text>
+
+<rect class="node" x="504" y="208" width="200" height="48" rx="10"/>
+<text class="label" x="604" y="230" text-anchor="middle">Merged: a full copy</text>
+<text class="small" x="604" y="247" text-anchor="middle">float32, ≈ 1.4 GB (computed)</text>
+<line class="edge" x1="604" y1="256" x2="604" y2="290" marker-end="url(#arrow)"/>
+<text class="mono t-muted" x="616" y="278">-q q4_k_m</text>
+
+<rect class="node-accent" x="504" y="292" width="200" height="48" rx="10"/>
+<text class="label mono" x="604" y="313" text-anchor="middle">LFM2.5-350M.Q4_K_M.gguf</text>
+<text class="small" x="604" y="331" text-anchor="middle">229 MB, one file</text>
+<line class="edge-accent" x1="704" y1="316" x2="790" y2="316" marker-end="url(#arrow-accent)"/>
+<text class="tiny t-accent" x="746" y="308" text-anchor="middle">loads</text>
+<rect class="node" x="792" y="292" width="120" height="48" rx="10"/>
+<text class="label mono" x="852" y="313" text-anchor="middle">llama.cpp</text>
+<text class="small" x="852" y="331" text-anchor="middle">serves it</text>
+
+<!-- one command does both steps -->
+<path class="edge" d="M756,132 L764,132 L764,296 L756,296" stroke-width="1.25"/>
+<text class="tiny" x="780" y="148" letter-spacing="1.5" font-weight="700">ONE COMMAND</text>
+<text class="mono" x="780" y="170">unsloth export</text>
+<text class="small" x="780" y="190">merges and</text>
+<text class="small" x="780" y="207">quantises in one</text>
+<text class="small" x="780" y="224">step (GPU path)</text>
+
+<text class="small" x="504" y="366">Nothing in the filename says it is yours.</text>
+
+<!-- sizes, one scale -->
+<text class="tiny" x="32" y="424" letter-spacing="1.5" font-weight="700">THE FILES, ON ONE SCALE</text>
+<text class="mono" x="248" y="448" text-anchor="end">adapter_model.safetensors</text>
+<rect class="bar-accent" x="264" y="438" width="2" height="12"/>
+<text class="small" x="276" y="448">0.69 MB, under a pixel at this scale</text>
+<text class="mono" x="248" y="470" text-anchor="end">LFM2.5-350M.Q4_K_M.gguf</text>
+<rect class="bar" x="264" y="460" width="90" height="12" rx="2"/>
+<text class="small" x="364" y="470">229 MB</text>
+<text class="mono" x="248" y="492" text-anchor="end">merged, float32</text>
+<rect class="bar-muted" x="264" y="482" width="560" height="12" rx="2"/>
+<text class="small" x="834" y="492">≈ 1.4 GB</text>
+<text class="tiny" x="928" y="424" text-anchor="end">merged size computed: 354,656,000 params × 4 bytes</text>
+</svg>
