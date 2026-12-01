@@ -258,31 +258,31 @@ streamed turns, time to first sentence):
 
 ### Terms you'll meet
 
-| Term | What it means |
-| --- | --- |
-| **Fine-tuning** | Training a model further on your own examples so it changes how it answers |
-| **Weight matrix** | A layer is a matrix multiply. Training changes the matrix |
-| **Gradient descent** | Nudging parameters in the direction that lowers the loss, over and over |
-| **Matrix rank** | How many independent directions a matrix actually spans |
-| **Low-rank decomposition** | A big matrix approximated by two thin ones multiplied together |
-| **Frozen base weights** | The original model is not modified. Only the adapter trains |
-| **LoRA** | Fine-tuning that trains two thin matrices beside each chosen weight matrix and leaves the original frozen |
-| **Adapter** | The small file LoRA produces. Useless without the base model it was trained against |
-| **Rank (`r`)** | How thin those two matrices are. Lower rank means fewer parameters and less room to memorise |
-| **QLoRA** | LoRA on a base model loaded in 4-bit, so it fits in less memory |
-| **Merging** | Folding the adapter into the base weights, so inference costs what the base model costs |
-| **GGUF** | A single-file model format that `llama.cpp` and Unsloth Studio serve |
-| **Catastrophic forgetting** | Training on new data degrades what the model already knew |
-| **STT / TTS** | Speech to text, and text back to speech |
-| **Turn-taking gap** | The roughly 200 ms people leave between speakers, and the origin of the voice budget |
-| **Time to first token** | How long before the model starts producing output, not when it finishes |
-| **Time to first sentence** | How long until the model has produced enough text for speech to start |
-| **Streaming** | Sending partial results as they are produced, not all at the end |
-| **Pipelining** | Starting the next stage before the previous one finishes |
-| **Voice activity detection** | Deciding when the user has stopped talking |
-| **Barge-in** | The user interrupts mid-response, and everything stops |
-| **Reasoning before answering** | A model that thinks first pays for it before the first token. Capping output does not cap it |
-| **Quantisation / serving runtime** | The same weights, made smaller or served differently. Either changes latency more than any prompt does |
+| Idea | The one-sentence version | Where it comes up |
+| --- | --- | --- |
+| **Fine-tuning** | Training a model further on your own examples so it changes how it answers | S15 Introduction, and the decision table in Task 1 |
+| **Weight matrix** | A layer is a matrix multiply. Training changes the matrix | S15 Task 3, the LoRA intro |
+| **Gradient descent** | Nudging parameters in the direction that lowers the loss, over and over | S15 Task 4, the loss curve |
+| **Matrix rank** | How many independent directions a matrix actually spans | S15 Task 3, why the adapter can be thin |
+| **Low-rank decomposition** | A big matrix approximated by two thin ones multiplied together | S15 Task 3, `ΔW = B @ A` and the strips diagram |
+| **Frozen base weights** | The original model is not modified. Only the adapter trains | S15 Task 3, what `get_peft_model` does |
+| **LoRA** | Fine-tuning that trains two thin matrices beside each chosen weight matrix and leaves the original frozen | S15 Task 3, and the whole of Tasks 4–5 |
+| **Adapter** | The small file LoRA produces. Useless without the base model it was trained against | S15 Task 4 (written) and Task 5 (shipped) |
+| **Rank (`r`)** | How thin those two matrices are. Lower rank means fewer parameters and less room to memorise | S15 Task 3, the `LoraConfig` table, and Question #2 |
+| **QLoRA** | LoRA on a base model loaded in 4-bit, so it fits in less memory | S15 Task 3, and the Unsloth default in Task 2 |
+| **Merging** | Folding the adapter into the base weights, so inference costs what the base model costs | S15 Task 5, `merge_and_unload()` |
+| **GGUF** | A single-file model format that `llama.cpp` and Unsloth Studio serve | S15 Task 5, the export |
+| **Catastrophic forgetting** | Training on new data degrades what the model already knew | S15 Task 4, "what it did and did not learn", and the challenge |
+| **STT / TTS** | Speech to text, and text back to speech | S16 Task 1 |
+| **Turn-taking gap** | The roughly 200 ms people leave between speakers, and the origin of the voice budget | S16 Task 2 |
+| **Time to first token** | How long before the model starts producing output, not when it finishes | S16 Task 3, the first row of the table |
+| **Time to first sentence** | How long until the model has produced enough text for speech to start | S16 Task 3, the number the whole session is about |
+| **Streaming** | Sending partial results as they are produced, not all at the end | S16 Task 3, "what streaming saved you", and lever 3 in Task 4 |
+| **Pipelining** | Starting the next stage before the previous one finishes | S16 Task 2, the streamed row of the budget |
+| **Voice activity detection** | Deciding when the user has stopped talking | S16 Task 2 (the silence row) and Task 5 (the harness) |
+| **Barge-in** | The user interrupts mid-response, and everything stops | S16 Task 5, row four of the `VoiceTurn` log |
+| **Reasoning before answering** | A model that thinks first pays for it before the first token. Capping output does not cap it | S16 Task 4, lever 1 |
+| **Quantisation / serving runtime** | The same weights, made smaller or served differently. Either changes latency more than any prompt does | S16 Task 4, lever 2, and S15 Task 5 |
 
 ---
 
