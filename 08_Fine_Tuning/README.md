@@ -18,7 +18,7 @@ already have.
 
 | # | 📓 Material | What you'll build | ⏺️ Recording | 🖼️ Slides |
 | --- | --- | --- | --- | --- |
-| S15 | [`LoRA_Fine_Tuning`](./sessions/S15_LoRA_Fine_Tuning.py) | Fine-tune a 350M model on 40 tickets until it emits strict JSON: **Unsloth** with a GPU, **`transformers` + PEFT** on the CPU without one. | [Recording!](https://us02web.zoom.us/rec/share/iB0pAgQxHvzKr_OSDz_sF0BAtoV00bbE-ybYvadQShpQu_aeJGq9qcF3jtPAr_Sw.GnHzXOGoVF76H2vU <br> Passcode: `#E8nexP6)` | [Slides](https://canva.link/2ilwh7wzgs46dbe) |
+| S15 | [`LoRA_Fine_Tuning`](./sessions/S15_LoRA_Fine_Tuning.py) | Fine-tune a 350M model on 40 tickets until it emits strict JSON: **Unsloth** with a GPU, **`transformers` + PEFT** on the CPU without one. | [Recording!](https://us02web.zoom.us/rec/share/iB0pAgQxHvzKr_OSDz_sF0BAtoV00bbE-ybYvadQShpQu_aeJGq9qcF3jtPAr_Sw.GnHzXOGoVF76H2vU) <br> Passcode: `#E8nexP6)` | [Slides](https://canva.link/2ilwh7wzgs46dbe) |
 | S16 | [`Voice_and_the_Latency_Budget`](./sessions/S16_Voice_and_the_Latency_Budget.py) | Time *your* model to its first sentence, compare three serving setups, and handle interruptions with a state machine. | Coming soon | Coming soon |
 
 | 📝 Technical Challenge | 📁 Feedback |
