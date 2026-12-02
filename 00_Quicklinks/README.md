@@ -101,7 +101,7 @@ Quicklinks are here to help you **easily navigate each week's materials** for th
 
 | 🎓 Session | ⏺️ Recording | 🖼️ Slides |
 |:-----------|:-------------|:-------------|
-| [Session 15 - LoRA Fine-Tuning](../08_Fine_Tuning/sessions/S15_LoRA_Fine_Tuning.py) | Coming soon | Coming soon |
+| [Session 15 - LoRA Fine-Tuning](../08_Fine_Tuning/sessions/S15_LoRA_Fine_Tuning.py) |  [Recording!](https://us02web.zoom.us/rec/share/iB0pAgQxHvzKr_OSDz_sF0BAtoV00bbE-ybYvadQShpQu_aeJGq9qcF3jtPAr_Sw.GnHzXOGoVF76H2vU) <br> Passcode: `#E8nexP6)` | [Slides](https://canva.link/2ilwh7wzgs46dbe) |
 | [Session 16 - Voice and the Latency Budget](../08_Fine_Tuning/sessions/S16_Voice_and_the_Latency_Budget.py) | Coming soon | Coming soon |
 
 ---
