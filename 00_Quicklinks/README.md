@@ -89,7 +89,20 @@ Quicklinks are here to help you **easily navigate each week's materials** for th
 | 🎓 Session | ⏺️ Recording | 🖼️ Slides |
 |:-----------|:-------------|:-------------|
 | [Session 13 - Three Kinds of Memory](../07_Memory/sessions/S13_Three_Kinds_of_Memory.py) | [Recording!](https://us02web.zoom.us/rec/share/acq5H3ozFH27Tf-Zd0ky27vSLQcjbX8d19rjUvDZe7fPh6vlqFuBlTozNIr0PFwP.tFzln87qm1gCMSfV) <br> passcode: `0dqaRT?f` | [Slides](https://canva.link/c658yq1qmh1fgtq) |
-| [Session 14 - Loop Engineering](../07_Memory/sessions/S14_Loop_Engineering.py) | Coming soon | Coming soon |
+| [Session 14 - Loop Engineering](../07_Memory/sessions/S14_Loop_Engineering.py) | [Recording](https://us02web.zoom.us/rec/share/oDjshKp584JBYrI8wiBBbIQ6qERMHD0NDWyYZKod3YilmO7d-G4oP_7VRxhztvoN.IjN1aPfG_dZw3wqG?startTime=1795132865000) <br> Passcode: `2Puy9Y#P` | [Slides](https://canva.link/etp44l1ken6lhc9) |
+
+---
+
+## [Week 8 - Fine-Tuning](../08_Fine_Tuning/)
+
+⚖️ Replace the closed model your use case has been running on with one you fine-tuned and own — LoRA on a real model with Unsloth on a GPU or PEFT on a CPU, read the one number that separates an adapter from an accidental full fine-tune, merge and export it into something a runtime serves — then measure what voice does to the latency budget and which levers actually move it
+
+**👨‍💻 [Weekly Technical Challenge](../08_Fine_Tuning/challenge)**
+
+| 🎓 Session | ⏺️ Recording | 🖼️ Slides |
+|:-----------|:-------------|:-------------|
+| [Session 15 - LoRA Fine-Tuning](../08_Fine_Tuning/sessions/S15_LoRA_Fine_Tuning.py) |  [Recording!](https://us02web.zoom.us/rec/share/iB0pAgQxHvzKr_OSDz_sF0BAtoV00bbE-ybYvadQShpQu_aeJGq9qcF3jtPAr_Sw.GnHzXOGoVF76H2vU) <br> Passcode: `#E8nexP6)` | [Slides](https://canva.link/2ilwh7wzgs46dbe) |
+| [Session 16 - Voice and the Latency Budget](../08_Fine_Tuning/sessions/S16_Voice_and_the_Latency_Budget.py) | [Recording!](https://us02web.zoom.us/rec/share/FbP6OIQ7GDXKfdXJ96CdI5uPQjrGY4SpnJUBYnzeUpfgrERvUY1cwSy0lWF5kPLR.GUBU3y4qA_8GQ8vL?startTime=1796342545000) <br> Passcode: `m1&YvP+7` | [Slides](https://canva.link/0oaob5cphqvq83i) |
 
 ---
 
