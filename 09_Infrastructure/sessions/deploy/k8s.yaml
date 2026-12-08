@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fde-app
+spec:
+  replicas: 2                     # more than one, or a restart is an outage
+  selector:
+    matchLabels: { app: fde-app }
+  strategy:
+    rollingUpdate: { maxUnavailable: 0 }   # never dip below capacity
+  template:
+    metadata:
+      labels: { app: fde-app }
+    spec:
+      securityContext:                     # the pod runs as a person, not root
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: app
+          image: registry.internal/fde-app:1.4.2   # a tag, never :latest
+          ports:
+            - containerPort: 7860
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true   # needs the emptyDir below
+            capabilities: { drop: ["ALL"] }
+          env:
+            - name: LLM_MODEL
+              value: "gpt-4.1-mini"
+          envFrom:
+            - secretRef: { name: fde-app-secrets }  # the key lives here
+          resources:
+            requests: { cpu: "250m", memory: "512Mi" }   # what it needs
+            limits:   { cpu: "1000m", memory: "1Gi" }    # what it may take
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+          readinessProbe:                      # ready for traffic?
+            httpGet: { path: /health, port: 7860 }
+            initialDelaySeconds: 5
+          livenessProbe:                       # still alive?
+            httpGet: { path: /health, port: 7860 }
+            periodSeconds: 20
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fde-app
+spec:
+  selector: { app: fde-app }
+  ports:
+    - port: 80
+      targetPort: 7860
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: fde-app
+spec:
+  minAvailable: 1                  # replicas: 2 alone does not save you
+  selector:
+    matchLabels: { app: fde-app }

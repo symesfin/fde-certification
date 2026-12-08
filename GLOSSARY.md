@@ -16,6 +16,7 @@ feedback form.
 | **Agent vs. pipeline** | An agent decides its own next step; a pipeline follows the steps you wrote | Week 1: S2 discussion, which is the argument of that session, and TC1 Step 6 |
 | **Agentic RAG** | The agent can run several chunk searches and reformulate between them, but only ever sees ranked chunks | Week 3: S5 Task 1 |
 | **Attack search** | Optimising an attack string instead of hand-writing it | Week 6: S11 Task 2 |
+| **Authentication vs. authorisation** | Who are you, versus what may you do. Different systems, different owners | Week 9: S18 Task 1 |
 | **Barge-in** | The user interrupts mid-response, and everything stops | Week 8: S16 Task 5, row four of the `VoiceTurn` log |
 | **Baseline** | What you are beating; without one, "84%" is unanchored | Week 5: S9, the second question |
 | **Batching** | Serving several requests through one forward pass, multiplying the cache by requests in flight | Week 2: S3, the hardware section |
@@ -30,15 +31,20 @@ feedback form.
 | **Character n-gram Jaccard** | Overlap between two texts' sets of 4-character shingles — a model-free near-duplicate detector | Week 2: S4 Task 4 |
 | **Checker** | The code that runs the acceptance criteria and decides when the loop stops | Week 7: S14 Task 2 |
 | **Chunking** | Long documents are split before indexing — here at every `##` heading — because one entry for forty pages means nothing specific | Week 3: S5 Task 1, and most retrieval bugs anywhere |
+| **CI/CD** | Build, test, push, deploy, automatically | Week 9: S17 Task 5 |
 | **Classifier** | A small model that labels text as allowed or not, trained from examples | Week 6: S12 Level 2 |
 | **Code Mode** | The model writes code that calls your function, instead of emitting a tool call | Week 5: S10 Way 5 |
 | **Constrained decoding** | Restricting generation to what a schema or grammar allows | Week 6: S12 Level 0 |
+| **Container vs. image** | The image is the filesystem. The container is a running instance of it | Week 9: S17 Task 1 |
 | **Context degradation** | Long agent sessions pile up confusion, so later turns are worse than earlier ones | Week 7: S14, the reason the loop restarts |
 | **Context window** | The fixed amount of text a model can read at once | Week 7: Why memory exists at all |
 | **Context window cost** | Every tool definition, and every result a tool returns, takes up tokens on every request | Week 5: S10 Way 2, and the whole of Task 5's sweep (deep dive: Task 8) |
 | **Contextual precision / recall** | Of the chunks retrieved, how many were needed (precision); of the chunks needed, how many were retrieved (recall) — the retrieval half of a RAG score | Week 4: S7 Task 1 |
 | **Contrastive learning** | Pull matched pairs together and push mismatched ones apart, so two kinds of thing land in one comparable space — CLIP's text and image towers | Week 3: S6 Task 4 |
+| **Data boundary** | A line your data may not cross: region, tenancy, classification or vendor | Week 9: S18 Task 4 |
+| **Data residency** | Where data is physically stored, which may be legally mandated | Week 9: S18 Task 4 |
 | **Datasheet** | The document that says where a dataset came from and what it cannot validate | Week 2: S4 Task 7 |
+| **Declarative configuration** | You describe the state you want, and the system makes reality match it | Week 9: S17 Task 2 |
 | **Deny-list vs. isolation** | Blocking known-bad routes vs. making escape gain nothing; only the second holds on a Turing-complete language | Week 6: S11 Task 5 |
 | **Deterministic scorer** | A function comparing output to expected with no model involved | Week 4: S7 Task 3 |
 | **Direct Corpus Interaction (DCI)** | The agent lists, searches and reads the pages itself; no retriever selects context on its behalf | Week 3: S5 Task 1 |
@@ -59,11 +65,13 @@ feedback form.
 | **Guardrail vs. evaluator** | In the request path and blocking, or after the fact on a sample | Week 6: S12 Task 6 |
 | **Harness validation** | Testing the test — feeding it agents you know are broken and checking it notices | Week 4: S8b Task 4 |
 | **Idempotent restart** | Every iteration starts from the same state, so the results are comparable | Week 7: S14 Task 4 |
+| **Infrastructure as code** | The infrastructure is a file in the repository, reviewed like code | Week 9: S17 Task 3 |
 | **Inverted index / BM25** | Terms that are frequent here and rare everywhere are the informative ones; how search worked before embeddings | Week 3: S5 Task 1 |
 | **Keyframe** | One sampled frame standing in for a window of video, attached to the transcript segment it belongs to | Week 3: S6 Task 8 |
 | **KV cache** | The per-request memory that lets token 200 cost one forward pass instead of two hundred; it is what you provision alongside the weights | Week 2: S3, the hardware section |
 | **Leak (inward)** | Your evaluation set drawn from the same data the system was tuned on, so the score measures self-consistency | Week 2: S4 Task 6 |
 | **Leak (outward)** | A distinctive string from your seeds surviving into data you will share | Week 2: S4 Task 6 |
+| **Liveness and readiness probes** | "Is it alive?" and "is it ready for traffic?" are different questions with different answers | Week 9: S17 Task 2 |
 | **LLM judge** | A model evaluating another model's input or output against a policy | Week 6: S12 Level 3 |
 | **LLM Wiki** | A knowledge base kept as Markdown pages with stable names, headings and an index page a model can read — a course term, not a protocol | Week 3: S5 Task 1, and the precondition for the second approach |
 | **LLM-as-judge** | Using a model to score outputs a function cannot score | Week 4: S7 Task 4 |
@@ -75,6 +83,7 @@ feedback form.
 | **Matrix rank** | How many independent directions a matrix actually spans | Week 8: S15 Task 3, why the adapter can be thin |
 | **Merging** | Folding the adapter into the base weights, so inference costs what the base model costs | Week 8: S15 Task 5, `merge_and_unload()` |
 | **Modality gap** | In a shared image–text space, text vectors cluster apart from image vectors, so a text query sits closer to any text than to the right image | Week 3: S6 Task 4, and why one mixed collection is fragile |
+| **Model licence** | What you may *do* with weights you can download | Week 9: S18 Task 6 |
 | **Mount** | Put one MCP server behind another under a namespace, so clients see one endpoint | Week 5: S10 Way 4 |
 | **Namespace** | The label a store files memories under; putting the user in it keeps users apart | Week 7: S13 Tasks 1 and 5 |
 | **Note accumulation** | The only thing carried from one iteration to the next is what was written down | Week 7: S14 Tasks 3 and 5 |
@@ -84,9 +93,12 @@ feedback form.
 | **Parallel tool calls** | A model can request several tools in one turn, so N tools need not mean N round trips | Week 5: S10 Task 5, where you check whether yours does (deep dive: Task 7) |
 | **`pass^k`** | The chance that *k* consecutive attempts all succeed; what a user experiences, rather than a rate | Week 4: S8b Task 5 |
 | **Pipelining** | Starting the next stage before the previous one finishes | Week 8: S16 Task 2, the streamed row of the budget |
+| **Pod / Deployment / Service** | The running unit, the thing that keeps N of them alive, and the stable address in front | Week 9: S17 Task 2 |
+| **PodDisruptionBudget** | How many pods must stay up while the platform team drains a machine | Week 9: S17 Task 2 |
 | **Policy layer** | Authorisation in code (role, limit, data class) with no probability in it | Week 6: S12 Level 4 |
 | **Precision and recall** | False positives block real users; false negatives are the incident | Week 6: S12 throughout: the ladder's trade-off |
 | **Progressive disclosure** | Load the detailed instructions only once the capability is selected | Week 5: S10 Way 2 |
+| **Promoting on noise** | Shipping a canary on a small sample. A difference without an interval is not a difference | Week 9: S17 Task 6 |
 | **Prompt caching** | A hosted provider keeping a processed prompt *prefix* and charging far less to reuse it | Week 2: S3 Task 9 |
 | **Prompt injection** | Untrusted text reaching the model is treated as instructions, because the model cannot tell the difference | Week 6: The premise of S11 |
 | **Prototyping vs backtesting data** | Generated to exercise a pipeline, versus drawn from real outcomes and able to support a production number | Week 2: S4 Task 1, and the datasheet |
@@ -100,14 +112,18 @@ feedback form.
 | **Regression** | A change that improves one thing and quietly breaks another — the reason the harness exists at all | Week 4: Every later week |
 | **Regression test** | Every attack that worked, kept forever, run on every change | Week 6: The deliverable |
 | **Retrieval as memory** | Store facts outside the context window and fetch them when they're relevant | Week 7: S13 Task 2 |
+| **Rolling / canary / shadow** | Replace gradually, expose a small share of real users, or mirror traffic and discard the answers | Week 9: S17 Task 6 |
+| **SAML vs. OIDC** | Two protocols for the same job. SAML is older XML. OIDC is JSON, built on OAuth 2.0 | Week 9: S18 Task 2 |
 | **Sampling** | Choosing one token from those probabilities — the only place randomness enters | Week 2: S3 Tasks 2–6 |
 | **Scenario** | A goal plus information the user has but will not volunteer unless asked, with its own success check | Week 4: S8 Task 1; composed from atoms in S8b Task 1 |
 | **Seed** | The number that makes a random choice repeatable | Week 2: S3 Task 6; Legal's requirement |
 | **Separation and agreement** | The two halves of checking a judge — does it rank known-bad below known-good, and does it score the way a person would | Week 4: S7 Task 4, the step everyone skips |
+| **Service account** | A non-human identity your application runs as | Week 9: S18 Task 3 |
 | **Simulated user** | A model playing a person with a goal, talking to your system so the test can run without a human | Week 4: S8b Tasks 2 and 5; `helpers.simulation` |
 | **Softmax** | The step that turns logits into probabilities that sum to one | Week 2: S3 Task 1 |
 | **Spec** | A goal, acceptance criteria a machine can check, and constraints | Week 7: S14 Task 1 |
 | **Spec-driven development** | Writing the acceptance criteria before the implementation, precisely enough to check | Week 7: S14 Task 1 |
+| **SSO** | One login across many applications | Week 9: S18 Task 2 |
 | **Stateless model** | The model remembers nothing between calls. Your application holds the state and sends it again | Week 7: Why memory exists at all |
 | **stdio / JSON-RPC** | The transport most local MCP servers speak | Week 5: S10 Way 4 |
 | **Streaming** | Sending partial results as they are produced, not all at the end | Week 8: S16 Task 3, "what streaming saved you", and lever 3 in Task 4 |
@@ -115,9 +131,11 @@ feedback form.
 | **Subagent** | A separate model invocation with its own context, returning a summary | Week 5: S10 Way 3 |
 | **Supersede on write** | When a fact about a subject changes, replace the old entry so only one is live | Week 7: S13 Task 2 |
 | **Switch condition** | The trigger under which you would change the decision; without one, a decision is a preference | Week 5: TC5 Step 6 |
+| **Terraform state** | The record of what has actually been provisioned. Losing it is a bad day | Week 9: S17 Task 3 |
 | **The denominator** | A score means nothing without *on how many, of what* | Week 5: S9, minute 2–3.5, and the first question the room asks |
 | **The docstring is the interface** | The model chooses a tool by reading its description, so that text works as the API | Week 5: S10 Way 1 onward |
 | **The lethal trifecta** | Private data + untrusted content + a way out = exfiltration; remove one leg | Week 6: S11 Task 3, Question #4 |
+| **The secrets ladder** | Hardcoded in the image, then an env var, then a secret store at runtime, then workload identity with no secret at all | Week 9: S18 Task 3 |
 | **Time to first sentence** | How long until the model has produced enough text for speech to start | Week 8: S16 Task 3, the number the whole session is about |
 | **Time to first token** | How long before the model starts producing output, not when it finishes | Week 8: S16 Task 3, the first row of the table |
 | **TLS and certificate chains** | Your client trusts a server because a certificate authority it already trusts signed that server's certificate | Week 1: S1 Task 1 — the "Signed by" column |
@@ -139,6 +157,7 @@ feedback form.
 | **Vocabulary** | The fixed list of every token a model knows, and the only things it can ever output | Week 2: S3 Task 1 |
 | **Voice activity detection** | Deciding when the user has stopped talking | Week 8: S16 Task 2 (the silence row) and Task 5 (the harness) |
 | **Weight matrix** | A layer is a matrix multiply. Training changes the matrix | Week 8: S15 Task 3, the LoRA intro |
+| **Workload identity** | The platform vouches for your app, so there is no secret to store at all | Week 9: S18 Task 3 |
 | **Write policy** | Deciding what is worth remembering, which is harder than storing it | Week 7: S13 Tasks 2 and 4 |
 
 ---
