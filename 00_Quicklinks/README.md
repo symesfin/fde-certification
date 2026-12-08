@@ -106,4 +106,17 @@ Quicklinks are here to help you **easily navigate each week's materials** for th
 
 ---
 
+## [Week 9 - Infrastructure](../09_Infrastructure/)
+
+🏗️ Hand your app to the platform team with their questions already answered — Kubernetes manifests with the five lines that matter, the same thing as Terraform, the three cloud primitives under three names, a deploy pipeline and a canary check that refuses to promote on noise — then the ecosystem you deploy into: identity, secrets, data boundaries, legacy systems and model licences, ending in the thirty-question deployment checklist
+
+**👨‍💻 [Weekly Technical Challenge](../09_Infrastructure/challenge)**
+
+| 🎓 Session | ⏺️ Recording | 🖼️ Slides |
+|:-----------|:-------------|:-------------|
+| [Session 17 - From Container to Cluster](../09_Infrastructure/sessions/S17_From_Container_to_Cluster.py) | Coming soon | Coming soon |
+| [Session 18 - The Ecosystem You Deploy Into](../09_Infrastructure/sessions/S18_The_Ecosystem_You_Deploy_Into.py) | Coming soon | Coming soon |
+
+---
+
 📖 Lost on a word? [`GLOSSARY.md`](../GLOSSARY.md) has every term the course has used so far, one sentence each, with the week it first comes up.

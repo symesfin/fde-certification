@@ -1,0 +1,28 @@
+name: deploy
+
+on:
+  push:
+    tags: ['v*']          # deploy on a tag, not on every commit
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: |
+          uv sync --frozen
+          uv run python -m pytest
+          uv run python use_case/evals/run.py --min-score 0.8   # evals gate the deploy
+
+      - name: Build and push
+        run: |
+          TAG=${GITHUB_REF#refs/tags/v}
+          docker build -t $REGISTRY/fde-app:$TAG .
+          docker push $REGISTRY/fde-app:$TAG
+
+      - name: Deploy
+        run: |
+          kubectl set image deployment/fde-app app=$REGISTRY/fde-app:$TAG
+          kubectl rollout status deployment/fde-app --timeout=120s
