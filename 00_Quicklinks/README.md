@@ -114,7 +114,8 @@ Quicklinks are here to help you **easily navigate each week's materials** for th
 
 | 🎓 Session | ⏺️ Recording | 🖼️ Slides |
 |:-----------|:-------------|:-------------|
-| [Session 17 - From Container to Cluster](../09_Infrastructure/sessions/S17_From_Container_to_Cluster.py) | Coming soon | Coming soon |
+| [Session 17 - From Container to Cluster](../09_Infrastructure/sessions/S17_From_Container_to_Cluster.py) | [Recording](https://us02web.zoom.us/rec/share/XhNSc3eUgNdxNXOWQgyK6B1E7PKkrA-QlJhnU6N20etOG4j4qPHK55iUTsYO-p61.4JHC3Iph3Ig-YEzQ) <br>  
+Passcode: `4oj&dHYV` | [Slides](https://canva.link/p3rf2gqvmcqusaz) |
 | [Session 18 - The Ecosystem You Deploy Into](../09_Infrastructure/sessions/S18_The_Ecosystem_You_Deploy_Into.py) | Coming soon | Coming soon |
 
 ---
