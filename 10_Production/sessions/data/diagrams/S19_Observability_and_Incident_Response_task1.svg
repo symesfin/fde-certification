@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 556" role="img" aria-labelledby="title desc">
+<title id="title">A trace is a tree of timed spans, and a failure is stored like any other span</title>
+<desc id="desc">Three requests on one millisecond axis, each a request span with retrieve, generate and guardrail children. In the normal request, retrieve takes about 120 ms (k=5, hits=5), generate 300 ms (model=gpt-4.1-mini, tokens_in=1200, tokens_out=180) and guardrail 2 ms. With slow retrieval, retrieve takes about 450 ms and pushes everything after it to the right. In the failed request, generate raises RuntimeError: upstream 503; generate and the request are stored with status ERROR and an exception event, and guardrail never starts. Durations are the notebook's sleep values; Phoenix stores the measured ones.</desc>
+<style>
+  .bg{fill:#FBFAF7}
+  .frame{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .node{fill:#FFFFFF;stroke:#CBD2DA;stroke-width:1.25}
+  .node-soft{fill:#F2F1EC;stroke:none}
+  .node-accent{fill:#EEF0FF;stroke:#4F46E5;stroke-width:1.75}
+  .node-good{fill:#EAF7EE;stroke:#2F9E44;stroke-width:1.5}
+  .node-warn{fill:#FFF1E8;stroke:#D9480F;stroke-width:1.5}
+  .zone{fill:#F4F5FF;stroke:#4F46E5;stroke-width:1.5;stroke-dasharray:6 4}
+  .zone-plain{fill:none;stroke:#AEB6C0;stroke-width:1.25;stroke-dasharray:4 4}
+  .zone-warn{fill:#FFF6F0;stroke:#D9480F;stroke-width:1.5;stroke-dasharray:6 4}
+  .bar{fill:#B9C0FF}
+  .bar-accent{fill:#4F46E5}
+  .bar-muted{fill:#D5D9DE}
+  .bar-good{fill:#2F9E44}
+  .bar-warn{fill:#D9480F}
+  .edge{fill:none;stroke:#7D8794;stroke-width:1.5}
+  .edge-accent{fill:none;stroke:#4F46E5;stroke-width:2}
+  .edge-good{fill:none;stroke:#2F9E44;stroke-width:2}
+  .edge-warn{fill:none;stroke:#D9480F;stroke-width:2}
+  .dashed{stroke-dasharray:5 4}
+  .rule{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .head{fill:#7D8794}
+  .head-accent{fill:#4F46E5}
+  .head-good{fill:#2F9E44}
+  .head-warn{fill:#D9480F}
+  text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;fill:#1F2328;font-size:13px}
+  .title{font-size:17px;font-weight:650}
+  .subtitle{font-size:13px;fill:#5B6470}
+  .label{font-size:13px;font-weight:600}
+  .small{font-size:11.5px;fill:#5B6470}
+  .tiny{font-size:10.5px;fill:#5B6470}
+  .mono{font-family:Consolas,"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:12px}
+  .t-accent{fill:#4F46E5}
+  .t-good{fill:#2F9E44}
+  .t-warn{fill:#D9480F}
+  .t-muted{fill:#5B6470}
+  .t-inv{fill:#FFFFFF}
+  .chip{fill:#4F46E5}
+  .chip-warn{fill:#D9480F}
+  .chip-good{fill:#2F9E44}
+  .chip-muted{fill:#5B6470}
+  @media (prefers-color-scheme:dark){
+    .bg{fill:#15171C}
+    .frame{stroke:#2A2E36}
+    .node{fill:#1D2027;stroke:#3A414C}
+    .node-soft{fill:#22262E}
+    .node-accent{fill:#23264A;stroke:#8E8CFF}
+    .node-good{fill:#183224;stroke:#5FD07A}
+    .node-warn{fill:#3A2116;stroke:#FF8A4C}
+    .zone{fill:#1A1C33;stroke:#8E8CFF}
+    .zone-plain{stroke:#58606C}
+    .zone-warn{fill:#2A1A13;stroke:#FF8A4C}
+    .bar{fill:#4B4F9E}
+    .bar-accent{fill:#8E8CFF}
+    .bar-muted{fill:#3A414C}
+    .bar-good{fill:#5FD07A}
+    .bar-warn{fill:#FF8A4C}
+    .edge{stroke:#8892A0}
+    .edge-accent{stroke:#8E8CFF}
+    .edge-good{stroke:#5FD07A}
+    .edge-warn{stroke:#FF8A4C}
+    .rule{stroke:#2A2E36}
+    .head{fill:#8892A0}
+    .head-accent{fill:#8E8CFF}
+    .head-good{fill:#5FD07A}
+    .head-warn{fill:#FF8A4C}
+    text{fill:#E6E8EB}
+    .subtitle,.small,.tiny,.t-muted{fill:#9AA4AF}
+    .t-accent{fill:#A5A3FF}
+    .t-good{fill:#5FD07A}
+    .t-warn{fill:#FF8A4C}
+    .t-inv{fill:#15171C}
+    .chip{fill:#8E8CFF}
+    .chip-warn{fill:#FF8A4C}
+    .chip-good{fill:#5FD07A}
+    .chip-muted{fill:#9AA4AF}
+  }
+</style>
+<rect class="bg" x="0" y="0" width="960" height="556" rx="16"/>
+
+<text class="title" x="32" y="40">A trace is a tree of timed spans, and a failure is stored like any other span</text>
+<text class="subtitle" x="32" y="62">Three requests on one time axis: a normal one, one with slow retrieval, and one whose generation raised.</text>
+
+<text class="tiny" x="48" y="96" letter-spacing="1.5" font-weight="700">SPAN</text>
+<text class="tiny" x="272" y="96" letter-spacing="1.5" font-weight="700">TIME SINCE THE REQUEST STARTED</text>
+<line class="rule" x1="272.0" y1="106" x2="272.0" y2="500"/>
+<text class="tiny" x="272.0" y="516" text-anchor="middle">0 ms</text>
+<line class="rule" x1="428.0" y1="106" x2="428.0" y2="500"/>
+<text class="tiny" x="428.0" y="516" text-anchor="middle">200 ms</text>
+<line class="rule" x1="584.0" y1="106" x2="584.0" y2="500"/>
+<text class="tiny" x="584.0" y="516" text-anchor="middle">400 ms</text>
+<line class="rule" x1="740.0" y1="106" x2="740.0" y2="500"/>
+<text class="tiny" x="740.0" y="516" text-anchor="middle">600 ms</text>
+<line class="rule" x1="896.0" y1="106" x2="896.0" y2="500"/>
+<text class="tiny" x="896.0" y="516" text-anchor="middle">800 ms</text>
+<!-- 1 · A normal request -->
+<text class="small" x="48" y="126" font-weight="600">1 · A normal request</text>
+<text class="mono" x="64" y="150">request</text>
+<rect class="bar" x="272.0" y="138" width="329.2" height="16" rx="3"/>
+<text class="tiny" x="607.2" y="150">422 ms</text>
+<text class="mono" x="96" y="174">retrieve</text>
+<rect class="bar-accent" x="272.0" y="162" width="93.6" height="16" rx="3"/>
+<text class="tiny" x="371.6" y="174">120 ms · k=5 · hits=5</text>
+<text class="mono" x="96" y="198">generate</text>
+<rect class="bar-accent" x="365.6" y="186" width="234.0" height="16" rx="3"/>
+<text class="tiny t-inv" x="593.6" y="198" text-anchor="end" font-weight="600">300 ms</text>
+<text class="tiny" x="605.6" y="198">model=gpt-4.1-mini · tokens_in=1200 · tokens_out=180</text>
+<text class="mono" x="96" y="222">guardrail</text>
+<rect class="bar-accent" x="599.6" y="210" width="3.0" height="16" rx="3"/>
+<text class="tiny" x="607.2" y="222">2 ms</text>
+<line class="edge" x1="72" y1="154" x2="72" y2="218" stroke-width="1"/>
+<line class="edge" x1="72" y1="170" x2="88" y2="170" stroke-width="1"/>
+<line class="edge" x1="72" y1="194" x2="88" y2="194" stroke-width="1"/>
+<line class="edge" x1="72" y1="218" x2="88" y2="218" stroke-width="1"/>
+<rect class="chip-good" x="196" y="138" width="52" height="16" rx="8"/>
+<text class="tiny t-inv" x="222" y="150" text-anchor="middle" font-weight="700">OK</text>
+<!-- 2 · Slow retrieval -->
+<text class="small" x="48" y="254" font-weight="600">2 · Slow retrieval</text>
+<text class="mono" x="64" y="278">request</text>
+<rect class="bar" x="272.0" y="266" width="586.6" height="16" rx="3"/>
+<text class="tiny" x="864.6" y="278">752 ms</text>
+<text class="mono" x="96" y="302">retrieve</text>
+<rect class="bar-accent" x="272.0" y="290" width="351.0" height="16" rx="3"/>
+<text class="tiny t-inv" x="617.0" y="302" text-anchor="end" font-weight="600">450 ms</text>
+<text class="mono" x="96" y="326">generate</text>
+<rect class="bar-accent" x="623.0" y="314" width="234.0" height="16" rx="3"/>
+<text class="tiny t-inv" x="851.0" y="326" text-anchor="end" font-weight="600">300 ms</text>
+<text class="mono" x="96" y="350">guardrail</text>
+<rect class="bar-accent" x="857.0" y="338" width="3.0" height="16" rx="3"/>
+<text class="tiny" x="864.6" y="350">2 ms</text>
+<line class="edge" x1="72" y1="282" x2="72" y2="346" stroke-width="1"/>
+<line class="edge" x1="72" y1="298" x2="88" y2="298" stroke-width="1"/>
+<line class="edge" x1="72" y1="322" x2="88" y2="322" stroke-width="1"/>
+<line class="edge" x1="72" y1="346" x2="88" y2="346" stroke-width="1"/>
+<rect class="chip-good" x="196" y="266" width="52" height="16" rx="8"/>
+<text class="tiny t-inv" x="222" y="278" text-anchor="middle" font-weight="700">OK</text>
+<!-- 3 · Generation raised -->
+<text class="small" x="48" y="382" font-weight="600">3 · Generation raised</text>
+<text class="mono" x="64" y="406">request</text>
+<rect class="bar-warn" x="272.0" y="394" width="327.6" height="16" rx="3" opacity="0.45"/>
+<path class="bar-warn" d="M599.6 393 l7 9 l-7 9 l-7 -9 z"/>
+<text class="tiny t-warn" x="611.6" y="406">420 ms · exception event</text>
+<text class="mono" x="96" y="430">retrieve</text>
+<rect class="bar-accent" x="272.0" y="418" width="93.6" height="16" rx="3"/>
+<text class="tiny" x="371.6" y="430">120 ms</text>
+<text class="mono" x="96" y="454">generate</text>
+<rect class="bar-warn" x="365.6" y="442" width="234.0" height="16" rx="3"/>
+<text class="tiny t-inv" x="593.6" y="454" text-anchor="end" font-weight="600">300 ms</text>
+<path class="bar-warn" d="M599.6 441 l7 9 l-7 9 l-7 -9 z"/>
+<text class="tiny t-warn" x="611.6" y="454" font-weight="600">exception event: RuntimeError: upstream 503</text>
+<text class="mono t-muted" x="96" y="478">guardrail</text>
+<rect class="node-soft" x="607.6" y="466" width="288.4" height="16" rx="4"/>
+<text class="tiny" x="617.6" y="478">never started: the exception ended the request first</text>
+<line class="edge" x1="72" y1="410" x2="72" y2="474" stroke-width="1"/>
+<line class="edge" x1="72" y1="426" x2="88" y2="426" stroke-width="1"/>
+<line class="edge" x1="72" y1="450" x2="88" y2="450" stroke-width="1"/>
+<line class="edge" x1="72" y1="474" x2="88" y2="474" stroke-width="1"/>
+<rect class="chip-warn" x="196" y="394" width="52" height="16" rx="8"/>
+<text class="tiny t-inv" x="222" y="406" text-anchor="middle" font-weight="700">ERROR</text>
+<text class="tiny" x="48" y="540">Bar lengths are the sleep times in handle_request; the cell below reads back what Phoenix measured.</text>
+</svg>

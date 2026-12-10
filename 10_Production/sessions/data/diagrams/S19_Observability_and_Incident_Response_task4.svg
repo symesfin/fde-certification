@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" role="img" aria-labelledby="title desc">
+<title id="title">Past saturation, more callers buy latency and almost no throughput</title>
+<desc id="desc">Two charts on one concurrency axis of 1, 2, 4 and 8 callers, from a reference run on one local server: a 35B model on llama.cpp with four parallel slots. Throughput rises from 0.99 to 1.24 to 1.47 requests per second, then flattens at 1.52. Median latency rises from 0.99 to 1.58 to 2.71 seconds and keeps rising, to 5.24 seconds at 8. The server saturates at 4: going from 4 to 8 callers bought 3 percent more throughput and cost 93 percent more latency. Everything after that point is queue.</desc>
+<style>
+  .bg{fill:#FBFAF7}
+  .frame{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .node{fill:#FFFFFF;stroke:#CBD2DA;stroke-width:1.25}
+  .node-soft{fill:#F2F1EC;stroke:none}
+  .node-accent{fill:#EEF0FF;stroke:#4F46E5;stroke-width:1.75}
+  .node-good{fill:#EAF7EE;stroke:#2F9E44;stroke-width:1.5}
+  .node-warn{fill:#FFF1E8;stroke:#D9480F;stroke-width:1.5}
+  .zone{fill:#F4F5FF;stroke:#4F46E5;stroke-width:1.5;stroke-dasharray:6 4}
+  .zone-plain{fill:none;stroke:#AEB6C0;stroke-width:1.25;stroke-dasharray:4 4}
+  .zone-warn{fill:#FFF6F0;stroke:#D9480F;stroke-width:1.5;stroke-dasharray:6 4}
+  .bar{fill:#B9C0FF}
+  .bar-accent{fill:#4F46E5}
+  .bar-muted{fill:#D5D9DE}
+  .bar-good{fill:#2F9E44}
+  .bar-warn{fill:#D9480F}
+  .edge{fill:none;stroke:#7D8794;stroke-width:1.5}
+  .edge-accent{fill:none;stroke:#4F46E5;stroke-width:2}
+  .edge-good{fill:none;stroke:#2F9E44;stroke-width:2}
+  .edge-warn{fill:none;stroke:#D9480F;stroke-width:2}
+  .dashed{stroke-dasharray:5 4}
+  .rule{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .head{fill:#7D8794}
+  .head-accent{fill:#4F46E5}
+  .head-good{fill:#2F9E44}
+  .head-warn{fill:#D9480F}
+  text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;fill:#1F2328;font-size:13px}
+  .title{font-size:17px;font-weight:650}
+  .subtitle{font-size:13px;fill:#5B6470}
+  .label{font-size:13px;font-weight:600}
+  .small{font-size:11.5px;fill:#5B6470}
+  .tiny{font-size:10.5px;fill:#5B6470}
+  .mono{font-family:Consolas,"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:12px}
+  .t-accent{fill:#4F46E5}
+  .t-good{fill:#2F9E44}
+  .t-warn{fill:#D9480F}
+  .t-muted{fill:#5B6470}
+  .t-inv{fill:#FFFFFF}
+  .chip{fill:#4F46E5}
+  .chip-warn{fill:#D9480F}
+  .chip-good{fill:#2F9E44}
+  .chip-muted{fill:#5B6470}
+  @media (prefers-color-scheme:dark){
+    .bg{fill:#15171C}
+    .frame{stroke:#2A2E36}
+    .node{fill:#1D2027;stroke:#3A414C}
+    .node-soft{fill:#22262E}
+    .node-accent{fill:#23264A;stroke:#8E8CFF}
+    .node-good{fill:#183224;stroke:#5FD07A}
+    .node-warn{fill:#3A2116;stroke:#FF8A4C}
+    .zone{fill:#1A1C33;stroke:#8E8CFF}
+    .zone-plain{stroke:#58606C}
+    .zone-warn{fill:#2A1A13;stroke:#FF8A4C}
+    .bar{fill:#4B4F9E}
+    .bar-accent{fill:#8E8CFF}
+    .bar-muted{fill:#3A414C}
+    .bar-good{fill:#5FD07A}
+    .bar-warn{fill:#FF8A4C}
+    .edge{stroke:#8892A0}
+    .edge-accent{stroke:#8E8CFF}
+    .edge-good{stroke:#5FD07A}
+    .edge-warn{stroke:#FF8A4C}
+    .rule{stroke:#2A2E36}
+    .head{fill:#8892A0}
+    .head-accent{fill:#8E8CFF}
+    .head-good{fill:#5FD07A}
+    .head-warn{fill:#FF8A4C}
+    text{fill:#E6E8EB}
+    .subtitle,.small,.tiny,.t-muted{fill:#9AA4AF}
+    .t-accent{fill:#A5A3FF}
+    .t-good{fill:#5FD07A}
+    .t-warn{fill:#FF8A4C}
+    .t-inv{fill:#15171C}
+    .chip{fill:#8E8CFF}
+    .chip-warn{fill:#FF8A4C}
+    .chip-good{fill:#5FD07A}
+    .chip-muted{fill:#9AA4AF}
+  }
+</style>
+<defs>
+  <marker id="arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="head-warn" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="bg" x="0" y="0" width="960" height="488" rx="16"/>
+
+<text class="title" x="32" y="40">Past saturation, more callers buy latency and almost no throughput</text>
+<text class="subtitle" x="32" y="62">Throughput flattens at four callers. Latency does not flatten, because every extra request waits in a queue.</text>
+
+<rect class="bar-warn" x="520" y="100" width="168" height="304" rx="6" opacity="0.08"/>
+<line class="edge-warn dashed" x1="520" y1="92" x2="520" y2="404" stroke-width="1.5"/>
+<text class="tiny t-warn" x="530" y="252" font-weight="700">saturation: everything</text>
+<text class="tiny t-warn" x="530" y="266" font-weight="700">after this is queue</text>
+<text class="label" x="48" y="156">Throughput</text>
+<text class="tiny" x="48" y="174">requests per second</text>
+<line class="rule" x1="216" y1="228.0" x2="688" y2="228.0"/>
+<text class="tiny" x="208" y="232.0" text-anchor="end">0.0</text>
+<line class="rule" x1="216" y1="196.9" x2="688" y2="196.9"/>
+<text class="tiny" x="208" y="200.9" text-anchor="end">0.5</text>
+<line class="rule" x1="216" y1="165.8" x2="688" y2="165.8"/>
+<text class="tiny" x="208" y="169.8" text-anchor="end">1.0</text>
+<line class="rule" x1="216" y1="134.7" x2="688" y2="134.7"/>
+<text class="tiny" x="208" y="138.7" text-anchor="end">1.5</text>
+<text class="label" x="48" y="328">p50 latency</text>
+<text class="tiny" x="48" y="346">seconds</text>
+<line class="rule" x1="216" y1="400.0" x2="688" y2="400.0"/>
+<text class="tiny" x="208" y="404.0" text-anchor="end">0</text>
+<line class="rule" x1="216" y1="362.7" x2="688" y2="362.7"/>
+<text class="tiny" x="208" y="366.7" text-anchor="end">2</text>
+<line class="rule" x1="216" y1="325.3" x2="688" y2="325.3"/>
+<text class="tiny" x="208" y="329.3" text-anchor="end">4</text>
+<line class="rule" x1="216" y1="288.0" x2="688" y2="288.0"/>
+<text class="tiny" x="208" y="292.0" text-anchor="end">6</text>
+<polyline class="edge-accent" points="264,166.4 392,150.8 520,136.5 648,133.4" stroke-width="2.5" stroke-linejoin="round"/>
+<circle class="bar-accent" cx="264" cy="166.4" r="4.5"/>
+<text class="small" x="264" y="154.4" text-anchor="middle" font-weight="600">0.99</text>
+<circle class="bar-accent" cx="392" cy="150.8" r="4.5"/>
+<text class="small" x="392" y="138.8" text-anchor="middle" font-weight="600">1.24</text>
+<circle class="bar-accent" cx="520" cy="136.5" r="4.5"/>
+<text class="small" x="502" y="126.5" text-anchor="end" font-weight="600">1.47</text>
+<circle class="bar-accent" cx="648" cy="133.4" r="4.5"/>
+<text class="small" x="648" y="121.4" text-anchor="middle" font-weight="600">1.52</text>
+<circle class="edge-warn" cx="520" cy="136.5" r="13" stroke-width="2"/>
+<polyline class="edge-warn" points="264,381.5 392,370.5 520,349.4 648,302.2" stroke-width="2.5" stroke-linejoin="round"/>
+<circle class="bar-warn" cx="264" cy="381.5" r="4.5"/>
+<text class="small" x="254" y="373.5" text-anchor="end" font-weight="600">0.99 s</text>
+<circle class="bar-warn" cx="392" cy="370.5" r="4.5"/>
+<text class="small" x="382" y="362.5" text-anchor="end" font-weight="600">1.58 s</text>
+<circle class="bar-warn" cx="520" cy="349.4" r="4.5"/>
+<text class="small" x="510" y="341.4" text-anchor="end" font-weight="600">2.71 s</text>
+<circle class="bar-warn" cx="648" cy="302.2" r="4.5"/>
+<text class="small" x="638" y="294.2" text-anchor="end" font-weight="600">5.24 s</text>
+<text class="label" x="264" y="424" text-anchor="middle">1</text>
+<text class="label" x="392" y="424" text-anchor="middle">2</text>
+<text class="label" x="520" y="424" text-anchor="middle">4</text>
+<text class="label" x="648" y="424" text-anchor="middle">8</text>
+<text class="tiny" x="456" y="442" text-anchor="middle">concurrent callers (each step doubles; spaced evenly)</text>
+<rect class="node" x="728" y="148" width="200" height="216" rx="10"/>
+<text class="tiny" x="744" y="172" letter-spacing="1.5" font-weight="700">EACH DOUBLING</text>
+<text class="tiny" x="828" y="196" text-anchor="end">callers</text>
+<text class="tiny t-accent" x="872" y="196" text-anchor="end">req/s</text>
+<text class="tiny t-warn" x="912" y="196" text-anchor="end">p50</text>
+<line class="rule" x1="744" y1="206" x2="912" y2="206"/>
+<text class="small" x="828" y="232" text-anchor="end">1 → 2</text>
+<text class="small t-accent" x="872" y="232" text-anchor="end">+25%</text>
+<text class="small t-warn" x="912" y="232" text-anchor="end">+60%</text>
+<text class="small" x="828" y="260" text-anchor="end">2 → 4</text>
+<text class="small t-accent" x="872" y="260" text-anchor="end">+19%</text>
+<text class="small t-warn" x="912" y="260" text-anchor="end">+71%</text>
+<rect class="node-warn" x="736" y="270" width="184" height="26" rx="6"/>
+<text class="small" x="828" y="288" text-anchor="end" font-weight="700">4 → 8</text>
+<text class="small t-accent" x="872" y="288" text-anchor="end" font-weight="700">+3%</text>
+<text class="small t-warn" x="912" y="288" text-anchor="end" font-weight="700">+93%</text>
+<text class="tiny" x="744" y="322">Zero errors at every level.</text>
+<text class="tiny" x="744" y="338">It degraded by queuing,</text>
+<text class="tiny" x="744" y="354">not by refusing.</text>
+<text class="tiny" x="48" y="468">Reference run, transcribed from one session: a 35B model on llama.cpp, four parallel slots. Your own sweep is the cell below.</text>
+</svg>
