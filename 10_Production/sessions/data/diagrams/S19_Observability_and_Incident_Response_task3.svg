@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 496" role="img" aria-labelledby="title desc">
+<title id="title">Three dashboard metrics miss the regression; the one you build catches it</title>
+<desc id="desc">Four small charts on one seven-day axis, each series divided by its own days 1 to 4 average so 1.0 is normal. p95 latency and cost per 1k requests stay flat. Refusal rate is noisy, swinging about 20 percent either way on days when nothing changes. The eval score falls by about a quarter on day 5, when the regression starts. The drift detector, with a three-day window, fires on day 6. Simulated week, seed 0: only the eval score changes by construction.</desc>
+<style>
+  .bg{fill:#FBFAF7}
+  .frame{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .node{fill:#FFFFFF;stroke:#CBD2DA;stroke-width:1.25}
+  .node-soft{fill:#F2F1EC;stroke:none}
+  .node-accent{fill:#EEF0FF;stroke:#4F46E5;stroke-width:1.75}
+  .node-good{fill:#EAF7EE;stroke:#2F9E44;stroke-width:1.5}
+  .node-warn{fill:#FFF1E8;stroke:#D9480F;stroke-width:1.5}
+  .zone{fill:#F4F5FF;stroke:#4F46E5;stroke-width:1.5;stroke-dasharray:6 4}
+  .zone-plain{fill:none;stroke:#AEB6C0;stroke-width:1.25;stroke-dasharray:4 4}
+  .zone-warn{fill:#FFF6F0;stroke:#D9480F;stroke-width:1.5;stroke-dasharray:6 4}
+  .bar{fill:#B9C0FF}
+  .bar-accent{fill:#4F46E5}
+  .bar-muted{fill:#D5D9DE}
+  .bar-good{fill:#2F9E44}
+  .bar-warn{fill:#D9480F}
+  .edge{fill:none;stroke:#7D8794;stroke-width:1.5}
+  .edge-accent{fill:none;stroke:#4F46E5;stroke-width:2}
+  .edge-good{fill:none;stroke:#2F9E44;stroke-width:2}
+  .edge-warn{fill:none;stroke:#D9480F;stroke-width:2}
+  .dashed{stroke-dasharray:5 4}
+  .rule{fill:none;stroke:#E4E1DA;stroke-width:1}
+  .head{fill:#7D8794}
+  .head-accent{fill:#4F46E5}
+  .head-good{fill:#2F9E44}
+  .head-warn{fill:#D9480F}
+  text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;fill:#1F2328;font-size:13px}
+  .title{font-size:17px;font-weight:650}
+  .subtitle{font-size:13px;fill:#5B6470}
+  .label{font-size:13px;font-weight:600}
+  .small{font-size:11.5px;fill:#5B6470}
+  .tiny{font-size:10.5px;fill:#5B6470}
+  .mono{font-family:Consolas,"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:12px}
+  .t-accent{fill:#4F46E5}
+  .t-good{fill:#2F9E44}
+  .t-warn{fill:#D9480F}
+  .t-muted{fill:#5B6470}
+  .t-inv{fill:#FFFFFF}
+  .chip{fill:#4F46E5}
+  .chip-warn{fill:#D9480F}
+  .chip-good{fill:#2F9E44}
+  .chip-muted{fill:#5B6470}
+  @media (prefers-color-scheme:dark){
+    .bg{fill:#15171C}
+    .frame{stroke:#2A2E36}
+    .node{fill:#1D2027;stroke:#3A414C}
+    .node-soft{fill:#22262E}
+    .node-accent{fill:#23264A;stroke:#8E8CFF}
+    .node-good{fill:#183224;stroke:#5FD07A}
+    .node-warn{fill:#3A2116;stroke:#FF8A4C}
+    .zone{fill:#1A1C33;stroke:#8E8CFF}
+    .zone-plain{stroke:#58606C}
+    .zone-warn{fill:#2A1A13;stroke:#FF8A4C}
+    .bar{fill:#4B4F9E}
+    .bar-accent{fill:#8E8CFF}
+    .bar-muted{fill:#3A414C}
+    .bar-good{fill:#5FD07A}
+    .bar-warn{fill:#FF8A4C}
+    .edge{stroke:#8892A0}
+    .edge-accent{stroke:#8E8CFF}
+    .edge-good{stroke:#5FD07A}
+    .edge-warn{stroke:#FF8A4C}
+    .rule{stroke:#2A2E36}
+    .head{fill:#8892A0}
+    .head-accent{fill:#8E8CFF}
+    .head-good{fill:#5FD07A}
+    .head-warn{fill:#FF8A4C}
+    text{fill:#E6E8EB}
+    .subtitle,.small,.tiny,.t-muted{fill:#9AA4AF}
+    .t-accent{fill:#A5A3FF}
+    .t-good{fill:#5FD07A}
+    .t-warn{fill:#FF8A4C}
+    .t-inv{fill:#15171C}
+    .chip{fill:#8E8CFF}
+    .chip-warn{fill:#FF8A4C}
+    .chip-good{fill:#5FD07A}
+    .chip-muted{fill:#9AA4AF}
+  }
+</style>
+<rect class="bg" x="0" y="0" width="960" height="496" rx="16"/>
+
+<text class="title" x="32" y="40">Three dashboard metrics miss the regression; the one you build catches it</text>
+<text class="subtitle" x="32" y="62">Each line is divided by its own days 1–4 average, so 1.0 is a normal day.</text>
+
+<rect class="bar-warn" x="588" y="112" width="200" height="316" rx="6" opacity="0.07"/>
+<line class="edge-warn dashed" x1="600" y1="104" x2="600" y2="428" stroke-width="1.5"/>
+<text class="tiny t-warn" x="594" y="108" text-anchor="end" font-weight="700">regression starts, day 5</text>
+<line class="edge-accent dashed" x1="688" y1="104" x2="688" y2="428" stroke-width="1.5"/>
+<text class="tiny t-accent" x="694" y="108" font-weight="700">detector fires, day 6</text>
+<!-- p95 latency -->
+<text class="label" x="48" y="146">p95 latency</text>
+<text class="tiny" x="48" y="164">870–992 ms</text>
+<line class="rule" x1="232" y1="120" x2="792" y2="120"/>
+<line class="rule" x1="232" y1="184" x2="792" y2="184"/>
+<line class="edge dashed" x1="232" y1="146.7" x2="792" y2="146.7" stroke-width="1" opacity="0.6"/>
+<text class="tiny" x="226" y="150.7" text-anchor="end">1.0</text>
+<polyline class="edge" points="248,146.0 336,152.7 424,142.6 512,145.3 600,142.4 688,149.7 776,138.6" stroke-width="1.75" stroke-linejoin="round"/>
+<circle class="head" cx="248" cy="146.0" r="2.75"/>
+<circle class="head" cx="336" cy="152.7" r="2.75"/>
+<circle class="head" cx="424" cy="142.6" r="2.75"/>
+<circle class="head" cx="512" cy="145.3" r="2.75"/>
+<circle class="head" cx="600" cy="142.4" r="2.75"/>
+<circle class="head" cx="688" cy="149.7" r="2.75"/>
+<circle class="head" cx="776" cy="138.6" r="2.75"/>
+<text class="small" x="808" y="156">flat</text>
+<!-- Cost per 1k requests -->
+<text class="label" x="48" y="226">Cost per 1k requests</text>
+<text class="tiny" x="48" y="244">2.36–2.59</text>
+<line class="rule" x1="232" y1="264" x2="792" y2="264"/>
+<line class="edge dashed" x1="232" y1="226.7" x2="792" y2="226.7" stroke-width="1" opacity="0.6"/>
+<text class="tiny" x="226" y="230.7" text-anchor="end">1.0</text>
+<polyline class="edge" points="248,222.7 336,227.1 424,226.7 512,230.2 600,220.1 688,225.8 776,228.0" stroke-width="1.75" stroke-linejoin="round"/>
+<circle class="head" cx="248" cy="222.7" r="2.75"/>
+<circle class="head" cx="336" cy="227.1" r="2.75"/>
+<circle class="head" cx="424" cy="226.7" r="2.75"/>
+<circle class="head" cx="512" cy="230.2" r="2.75"/>
+<circle class="head" cx="600" cy="220.1" r="2.75"/>
+<circle class="head" cx="688" cy="225.8" r="2.75"/>
+<circle class="head" cx="776" cy="228.0" r="2.75"/>
+<text class="small" x="808" y="236">flat</text>
+<!-- Refusal rate -->
+<text class="label" x="48" y="306">Refusal rate</text>
+<text class="tiny" x="48" y="324">3.3–5.1%</text>
+<line class="rule" x1="232" y1="344" x2="792" y2="344"/>
+<line class="edge dashed" x1="232" y1="306.7" x2="792" y2="306.7" stroke-width="1" opacity="0.6"/>
+<text class="tiny" x="226" y="310.7" text-anchor="end">1.0</text>
+<polyline class="edge" points="248,307.9 336,330.5 424,302.9 512,285.3 600,325.5 688,320.5 776,302.9" stroke-width="1.75" stroke-linejoin="round"/>
+<circle class="head" cx="248" cy="307.9" r="2.75"/>
+<circle class="head" cx="336" cy="330.5" r="2.75"/>
+<circle class="head" cx="424" cy="302.9" r="2.75"/>
+<circle class="head" cx="512" cy="285.3" r="2.75"/>
+<circle class="head" cx="600" cy="325.5" r="2.75"/>
+<circle class="head" cx="688" cy="320.5" r="2.75"/>
+<circle class="head" cx="776" cy="302.9" r="2.75"/>
+<text class="small" x="808" y="308">noisy: ±20%</text>
+<text class="small" x="808" y="324">on quiet days</text>
+<!-- Eval score -->
+<text class="label t-accent" x="48" y="386">Eval score</text>
+<text class="tiny" x="48" y="404">mean 0.85 → 0.62</text>
+<line class="rule" x1="232" y1="424" x2="792" y2="424"/>
+<line class="edge dashed" x1="232" y1="386.7" x2="792" y2="386.7" stroke-width="1" opacity="0.6"/>
+<text class="tiny" x="226" y="390.7" text-anchor="end">1.0</text>
+<polyline class="edge-accent" points="248,389.3 336,386.0 424,386.4 512,384.9 600,416.0 688,414.8 776,413.5" stroke-width="2.5" stroke-linejoin="round"/>
+<circle class="bar-accent" cx="248" cy="389.3" r="3.5"/>
+<circle class="bar-accent" cx="336" cy="386.0" r="3.5"/>
+<circle class="bar-accent" cx="424" cy="386.4" r="3.5"/>
+<circle class="bar-accent" cx="512" cy="384.9" r="3.5"/>
+<circle class="bar-warn" cx="600" cy="416.0" r="3.5"/>
+<circle class="bar-warn" cx="688" cy="414.8" r="3.5"/>
+<circle class="bar-warn" cx="776" cy="413.5" r="3.5"/>
+<text class="small t-warn" x="808" y="396" font-weight="600">falls about a quarter</text>
+<text class="tiny" x="248" y="444" text-anchor="middle">day 1</text>
+<text class="tiny" x="336" y="444" text-anchor="middle">day 2</text>
+<text class="tiny" x="424" y="444" text-anchor="middle">day 3</text>
+<text class="tiny" x="512" y="444" text-anchor="middle">day 4</text>
+<text class="tiny" x="600" y="444" text-anchor="middle">day 5</text>
+<text class="tiny" x="688" y="444" text-anchor="middle">day 6</text>
+<text class="tiny" x="776" y="444" text-anchor="middle">day 7</text>
+<text class="tiny" x="48" y="474">Simulated week, seed 0. Latency, cost and refusals are drawn from the same distribution every day; only the eval score switches.</text>
+</svg>

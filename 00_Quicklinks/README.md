@@ -117,6 +117,17 @@ Quicklinks are here to help you **easily navigate each week's materials** for th
 | [Session 17 - From Container to Cluster](../09_Infrastructure/sessions/S17_From_Container_to_Cluster.py) | Coming soon | Coming soon |
 | [Session 18 - The Ecosystem You Deploy Into](../09_Infrastructure/sessions/S18_The_Ecosystem_You_Deploy_Into.py) | Coming soon | Coming soon |
 
+## [Week 10 - Production](../10_Production/)
+
+🏭 Keep the AI running once people depend on it, and tell the people who helped what came of it — trace every model call with Arize Phoenix, catch the quality drop that throws no error and that speed, cost and error rate all miss, load-test your endpoint and read the two curves, run the first five minutes of an incident and decide what traces may keep — then the final readout: who reads it, what goes on page one, scoping and pricing, and the mistakes that get reports ignored
+
+**👨‍💻 [Weekly Technical Challenge](../10_Production/challenge)**
+
+| 🎓 Session | ⏺️ Recording | 🖼️ Slides |
+|:-----------|:-------------|:-------------|
+| [Session 19 - Observability and Incident Response](../10_Production/sessions/S19_Observability_and_Incident_Response.py) | Coming soon | Coming soon |
+| [Session 20 - The Final Readout](../10_Production/sessions/S20_The_Final_Readout.md) | Coming soon | Coming soon |
+
 ---
 
 📖 Lost on a word? [`GLOSSARY.md`](../GLOSSARY.md) has every term the course has used so far, one sentence each, with the week it first comes up.
